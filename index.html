@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Replay · My liked videos</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><title>Replay · My liked videos</title>
 <script>try{const mode=localStorage.getItem('replayTheme');document.documentElement.classList.toggle('dark',mode?mode==='dark':matchMedia('(prefers-color-scheme: dark)').matches)}catch{}</script><style>
 *{box-sizing:border-box}body{margin:auto;width:min(1120px,92%);background:#faf9f6;color:#211f2a;font:16px Arial,sans-serif}nav,section,header,b,button,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:90px}b{font-size:27px;letter-spacing:-1.5px}i{font-style:normal;color:white;background:#f13d39;border-radius:10px;padding:7px 13px;font-size:16px}button,input{font:inherit;background:white;border:1px solid #dddce0;border-radius:25px;padding:12px 18px;max-width:100%}button{cursor:pointer;font-size:14px;font-weight:bold}button:hover{background:#eeeafb}header{background:radial-gradient(ellipse at 85% 95%,#643145,transparent 48%),#201f30;color:white;border-radius:26px;padding:42px 6%;overflow:hidden;min-height:274px}small{font-weight:bold;letter-spacing:2px;color:#ffb3af;font-size:12px}h1{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.065em;margin:18px 0 10px}h1 span{color:#ff5752}p{color:#666473;line-height:1.5;margin:6px 0}header p{color:#dedce8;font-size:18px}svg{width:31%;animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}section{margin:25px 0 12px;flex-wrap:wrap}h2{letter-spacing:-.8px;margin-right:auto}em{font:600 15px Arial;background:#edeaf1;border-radius:25px;padding:5px 10px;vertical-align:middle}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(295px,100%),1fr));gap:26px;margin:16px 0}a{color:inherit;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}a:hover{color:#bf2334}img{display:block;aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:16px;margin-bottom:12px;background:#ebe8e5}footer{border-top:1px solid #ddd;padding:22px 0;margin-top:38px;color:#696773;font-size:14px}#more{margin:28px auto}button[hidden]{display:none}@media(max-width:730px){header{flex-direction:column-reverse;text-align:center;padding:12px 5px 26px}svg{width:175px}nav{height:70px}header p{font-size:16px}section{margin-top:10px}input{width:100%;order:3}}@media(prefers-reduced-motion:reduce){svg{animation:none}}
 
@@ -17,10 +17,10 @@ const get=id=>document.getElementById(id), main=document.querySelector('main');l
 const root=document.documentElement,collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'}),compare=(a,b)=>collator.compare(a,b);
 function theme(dark){root.classList.toggle('dark',dark);get('theme').textContent=dark?'☀':'☾';get('theme').setAttribute('aria-pressed',String(dark));get('theme').title=dark?'Use light mode':'Use night mode'}
 theme(root.classList.contains('dark'));get('theme').onclick=()=>{theme(!root.classList.contains('dark'));try{localStorage.setItem('replayTheme',root.classList.contains('dark')?'dark':'light')}catch{}};
-function channels(){const s=get('channel'),old=s.value;s.replaceChildren(new Option('All channels',''));for(const name of [...new Set(videos.map(v=>v[2]).filter(Boolean))].sort(compare))s.add(new Option(name,name));s.value=old;if(s.selectedIndex<0)s.selectedIndex=0}
-function card([id,title,channel]){
+function channels(){const s=get('channel'),old=s.value;const names=[...new Set(videos.map(v=>v[2]).filter(Boolean))].sort(compare);s.replaceChildren(new Option('All channels',''),...names.map(name=>new Option(name,name)));s.value=old;if(s.selectedIndex<0)s.selectedIndex=0}
+function card([id,title,channel],index){
  const a=document.createElement('a'),cover=document.createElement('span'),img=new Image(),name=document.createElement('strong'),p=document.createElement('p'),base='https://i.ytimg.com/vi/'+id+'/',original=base+'hqdefault.jpg';
- a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noreferrer';cover.className='cover';img.loading='lazy';img.alt='';img.src=original;name.textContent=title;p.textContent=channel;cover.append(img);a.append(cover,name,p);
+ a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noreferrer';cover.className='cover';img.loading=index<3?'eager':'lazy';img.decoding='async';if(index===0)img.fetchPriority='high';img.alt='';img.src=original;name.textContent=title;p.textContent=channel;cover.append(img);a.append(cover,name,p);
  a.onpointerenter=e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();let active=true,n=0,timer;const frames=[1,2,3].map(i=>{const f=new Image();f.src=base+'hq'+i+'.jpg';return f});function tick(){if(!active)return;const f=frames[n++%3];if(f.naturalWidth>=320){img.src=f.src;a.classList.add('preview')}timer=setTimeout(tick,850)}timer=setTimeout(tick,400);stop=()=>{active=false;clearTimeout(timer);img.src=original;a.classList.remove('preview');stop=()=>{}}};a.onpointerleave=()=>stop();return a
 }
 function render(){stop();const words=get('query').value.trim().toLowerCase().split(/\s+/),ch=get('channel').value,sort=get('sort').value,size=Number(get('size').value);
@@ -35,6 +35,44 @@ function render(){stop();const words=get('query').value.trim().toLowerCase().spl
 function resetPage(){page=1;render()}
 get('query').oninput=resetPage;for(const key of ['channel','size','sort'])get(key).onchange=resetPage;
 get('reset').onclick=()=>{get('query').value='';get('channel').value='';get('sort').value='feed';resetPage()};get('refresh').onclick=load;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-async function load(){if(get('refresh').disabled)return;get('refresh').disabled=true;try{const r=await fetch('https://script.google.com/macros/s/AKfycbwA6Bg-LTOuQpCDZt2sOmr5z5hO8JyEooruHMlzL3lJwytaD2iChDdkv62bj311VaZ9wA/exec?format=json',{credentials:'omit',signal:AbortSignal.timeout(45000)});if(!r.ok)throw Error();const rows=await r.json();const seen=new Set();const next=rows.filter(v=>Array.isArray(v)&&/^[-_a-zA-Z0-9]{11}$/.test(v[0])&&!seen.has(v[0])&&seen.add(v[0]));if(JSON.stringify(next)!==JSON.stringify(videos)||!main.childNodes.length){videos=next;channels();render()}get('status').textContent=''}catch{get('status').textContent='Couldn’t refresh YouTube likes. Please try again.'}finally{get('refresh').disabled=false}}
-get('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);get('share').textContent='Copied';setTimeout(()=>get('share').textContent='Share',2000)}catch{prompt('Copy link',location.href)}};load();setInterval(()=>{if(!document.hidden)load()},900000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)load()});
+const cacheKey='replay:public-likes:v1',interval=15*60*1000;
+let checkedAt=0,signature='',pending=false;
+function validate(rows){
+ if(!Array.isArray(rows))throw Error('Invalid feed');
+ const ids=new Set(),result=[];
+ for(const row of rows){
+  if(!Array.isArray(row)||row.length!==3||!row.every(x=>typeof x==='string')||!/^[-_a-zA-Z0-9]{11}$/.test(row[0]))throw Error('Invalid video');
+  if(!ids.has(row[0])){ids.add(row[0]);result.push(row)}
+ }
+ return result;
+}
+function showList(rows){
+ const next=validate(rows),key=JSON.stringify(next);
+ if(signature!==key){videos=next;channels();render();signature=key}
+}
+function restore(){
+ try{
+  const saved=JSON.parse(localStorage.getItem(cacheKey));
+  if(!saved)return;
+  const age=Date.now()-saved.time;
+  if(!Number.isFinite(age)||age<0||age>=interval){localStorage.removeItem(cacheKey);return}
+  showList(saved.rows);checkedAt=saved.time;get('status').textContent='';
+ }catch{try{localStorage.removeItem(cacheKey)}catch{}}
+}
+async function load(){
+ if(pending)return;
+ pending=true;get('refresh').disabled=true;
+ const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
+ try{
+  const r=await fetch('https://script.google.com/macros/s/AKfycbwA6Bg-LTOuQpCDZt2sOmr5z5hO8JyEooruHMlzL3lJwytaD2iChDdkv62bj311VaZ9wA/exec?format=json',{credentials:'omit',signal:controller.signal});
+  if(!r.ok)throw Error('Feed unavailable');
+  showList(await r.json());checkedAt=Date.now();get('status').textContent='';
+  try{localStorage.setItem(cacheKey,JSON.stringify({time:checkedAt,rows:videos}))}catch{}
+ }catch{get('status').textContent=signature?'Showing saved videos. Refresh failed. Try again.':'Couldn’t load YouTube likes. Select Refresh to retry.'}
+ finally{clearTimeout(timer);pending=false;get('refresh').disabled=false}
+}
+get('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);get('share').textContent='Copied';setTimeout(()=>get('share').textContent='Share',2000)}catch{prompt('Copy link',location.href)}};
+restore();load();
+function refreshIfDue(){if(!document.hidden&&Date.now()-checkedAt>=interval)load()}
+setInterval(refreshIfDue,60000);document.addEventListener('visibilitychange',refreshIfDue);
 </script></body></html>
