@@ -3,14 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Replay · My liked videos</title>
-
-  <!-- Resource hints: preconnect to YouTube thumbnail CDN and Apps Script backend -->
+  <!-- Preconnect to data and thumbnail origins for faster handshakes -->
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com" crossorigin>
   <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+  <title>Replay · My liked videos</title>
 
-  <!-- Prevent theme flash before first paint -->
+  <!-- Prevent flash of wrong theme before first paint -->
   <script>
     try {
       const mode = localStorage.getItem('replayTheme');
@@ -22,7 +21,6 @@
   </script>
 
   <style>
-    /* Consolidated & deduplicated design tokens */
     :root {
       --bg: #faf9f6;
       --paper: #ffffff;
@@ -32,7 +30,6 @@
       --hover: #f1edf5;
       --red: #bd293a;
       --active: #30283e;
-      --skeleton: #ebe8e5;
       color-scheme: light;
     }
 
@@ -45,7 +42,6 @@
       --hover: #302c41;
       --red: #ff958e;
       --active: #b32e49;
-      --skeleton: #252436;
       color-scheme: dark;
     }
 
@@ -56,10 +52,10 @@
       width: min(1120px, 92%);
       background: var(--bg);
       color: var(--fg);
-      font: 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      font: 16px/1.45 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
     }
 
-    nav, section, header, b, button, footer {
+    nav, section, header, footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -67,15 +63,23 @@
     }
 
     nav { height: 90px; }
-    nav b { margin-right: auto; font-size: 27px; letter-spacing: -1.5px; }
+    nav b {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 27px;
+      letter-spacing: -1.5px;
+      margin-right: auto;
+    }
 
-    i {
+    nav i {
       font-style: normal;
       color: #ffffff;
       background: #f13d39;
       border-radius: 10px;
-      padding: 7px 13px;
+      padding: 6px 12px;
       font-size: 16px;
+      line-height: 1;
     }
 
     button, input, select {
@@ -91,7 +95,16 @@
       max-width: 100%;
     }
 
-    button { cursor: pointer; font-weight: bold; }
+    button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
     input { font-size: 16px; }
     select { cursor: pointer; width: 100%; padding-right: 12px; }
     button:hover, em { background: var(--hover); }
@@ -99,7 +112,7 @@
     button[hidden] { display: none; }
     :focus-visible { outline: 3px solid #e06669; outline-offset: 3px; }
 
-    #theme { font-size: 22px; width: 44px; justify-content: center; padding: 0; }
+    #theme { font-size: 20px; width: 44px; padding: 0; }
 
     header {
       background: radial-gradient(ellipse at 85% 95%, #643145, transparent 48%), #201f30;
@@ -110,15 +123,27 @@
       min-height: 274px;
     }
 
-    small { font-weight: bold; letter-spacing: 2px; color: #ffb3af; font-size: 12px; }
-    h1 { font-size: clamp(38px, 5.4vw, 76px); letter-spacing: -.065em; margin: 18px 0 10px; }
+    header small {
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: #ffb3af;
+      font-size: 12px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 5.4vw, 76px);
+      letter-spacing: -.065em;
+      line-height: 1.04;
+      margin: 18px 0 10px;
+    }
+
     h1 span { color: #ff5752; }
     p { color: var(--grey); line-height: 1.5; margin: 6px 0; }
     header p { color: #dedce8; font-size: 18px; }
 
-    svg {
+    header svg {
       width: 31%;
-      will-change: transform;
+      flex-shrink: 0;
       animation: float 6s ease-in-out infinite;
     }
 
@@ -126,19 +151,21 @@
       50% { transform: translateY(-8px) rotate(4deg); }
     }
 
-    section { margin: 20px 0 4px; flex-wrap: wrap; }
-    h2 { letter-spacing: -.8px; margin: 12px auto 12px 0; }
+    section { margin: 24px 0 6px; flex-wrap: wrap; }
+    h2 { letter-spacing: -.8px; margin: 10px 0; margin-right: auto; }
     em {
-      font: 600 15px inherit;
+      font: 600 15px system-ui, Arial, sans-serif;
       border-radius: 25px;
-      padding: 5px 10px;
+      padding: 5px 11px;
       vertical-align: middle;
     }
 
+    /* Filter toolbar */
     .tools {
       display: grid;
       grid-template-columns: 2fr 1.2fr 1fr .85fr;
       gap: 12px;
+      margin-top: 8px;
     }
 
     .tools label {
@@ -151,23 +178,134 @@
 
     .tools input { width: 100%; }
 
+    /* Top channels quick-filter chips */
+    .chips {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 12px 0 4px;
+    }
+    .chips:empty { display: none; }
+
+    .chip {
+      height: 34px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 999px;
+      gap: 6px;
+    }
+    .chip span { opacity: .65; font-weight: 500; }
+    .chip[aria-pressed="true"] {
+      background: var(--active);
+      border-color: var(--active);
+      color: #ffffff;
+    }
+
+    /* Action controls in section header and meta bar */
+    .section-actions, .meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
     .meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
+      flex-wrap: wrap;
       min-height: 52px;
-      gap: 8px;
+      padding: 6px 0;
+      gap: 10px;
       font-size: 14px;
       color: var(--grey);
     }
 
-    .meta button { background: none; border: 0; color: var(--red); padding: 0; height: auto; }
+    #reset {
+      background: none;
+      border: 0;
+      color: var(--red);
+      padding: 0 6px;
+      height: 36px;
+    }
+    #reset:hover { text-decoration: underline; }
 
+    .pill-btn {
+      height: 36px;
+      padding: 0 13px;
+      font-size: 13px;
+      border-radius: 999px;
+    }
+    .pill-btn[aria-pressed="true"] {
+      background: var(--active);
+      border-color: var(--active);
+      color: #ffffff;
+    }
+
+    .play-all-btn {
+      background: #f13d39;
+      border-color: #f13d39;
+      color: #ffffff;
+    }
+    .play-all-btn:hover { background: #d62d2a; color: #ffffff; }
+    .play-all-btn:disabled {
+      background: var(--paper);
+      border-color: var(--edge);
+      color: var(--grey);
+    }
+
+    /* Export dropdown menu */
+    .export-menu { position: relative; }
+    .export-menu summary {
+      list-style: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 13px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--fg);
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 999px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .export-menu summary::-webkit-details-marker { display: none; }
+    .export-menu summary:hover { background: var(--hover); }
+
+    .export-list {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 6px);
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 16px;
+      padding: 6px;
+      min-width: 160px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
+      z-index: 20;
+      display: grid;
+      gap: 4px;
+    }
+    .export-list button {
+      border: 0;
+      border-radius: 10px;
+      height: 36px;
+      justify-content: flex-start;
+      padding: 0 12px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* Video grid */
     main {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(min(295px, 100%), 1fr));
       gap: 26px;
-      margin: 0 0 16px;
+      margin: 6px 0 16px;
     }
 
     a {
@@ -176,15 +314,17 @@
       text-decoration: none;
       overflow-wrap: anywhere;
     }
-
     a:hover { color: var(--red); }
 
-    /* Skip off-screen layout & paint work for large page sizes (48/96) */
-    main a {
+    /* Card container with content-visibility for smooth large pages */
+    .card {
+      position: relative;
       min-width: 0;
       content-visibility: auto;
       contain-intrinsic-size: auto 255px;
     }
+    .card-link { display: block; min-width: 0; }
+    .card-info { min-width: 0; }
 
     .cover {
       display: block;
@@ -201,20 +341,22 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
+      margin: 0;
       transition: transform .35s;
     }
 
     .preview img { transform: scale(1.08); }
-    .preview .cover:after {
+    .preview .cover::after {
       content: 'Preview';
       position: absolute;
       right: 10px;
       bottom: 10px;
-      background: #171621db;
+      background: rgba(23, 22, 33, .86);
       color: #ffffff;
-      padding: 5px 10px;
+      padding: 4px 10px;
       border-radius: 14px;
-      font-size: 13px;
+      font-size: 12px;
+      font-weight: 600;
     }
 
     main strong {
@@ -224,28 +366,93 @@
       overflow: hidden;
     }
 
-    main p { font-size: 15px; }
+    main p { font-size: 15px; margin-top: 4px; }
 
-    /* Skeleton loader shown only on cold first-ever visit */
-    .skeleton-card { pointer-events: none; }
-    .skeleton-box {
+    /* Pin / Bookmark button */
+    .pin-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      border-radius: 50%;
+      background: rgba(23, 22, 33, .78);
+      border: 1px solid rgba(255, 255, 255, .2);
+      color: #ffffff;
+      font-size: 17px;
+      backdrop-filter: blur(4px);
+      z-index: 2;
+      transition: transform .15s, background .15s;
+    }
+    .pin-btn:hover { background: rgba(23, 22, 33, .95); transform: scale(1.08); }
+    .pin-btn[aria-pressed="true"] {
+      background: #ffb703;
+      border-color: #ffb703;
+      color: #1a1625;
+    }
+
+    /* Compact List View */
+    main.list-view {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    main.list-view .card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      background: var(--paper);
+      border: 1px solid var(--edge);
       border-radius: 16px;
+      padding: 10px 14px 10px 10px;
+      contain-intrinsic-size: auto 92px;
+    }
+    main.list-view .card-link {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      min-width: 0;
+    }
+    main.list-view .cover {
+      width: 132px;
+      flex-shrink: 0;
+      margin-bottom: 0;
+      border-radius: 11px;
+    }
+    main.list-view .pin-btn {
+      position: static;
+      flex-shrink: 0;
+      background: var(--bg);
+      color: var(--fg);
+      border-color: var(--edge);
+    }
+    main.list-view .pin-btn[aria-pressed="true"] {
+      background: #ffb703;
+      border-color: #ffb703;
+      color: #1a1625;
+    }
+
+    /* Skeleton loaders for first visit */
+    .skeleton-card { display: grid; gap: 10px; }
+    .skeleton-box {
       aspect-ratio: 16 / 9;
-      background: var(--skeleton);
-      margin-bottom: 12px;
+      border-radius: 16px;
+      background: var(--hover);
       animation: pulse 1.4s ease-in-out infinite;
     }
     .skeleton-line {
-      height: 14px;
-      border-radius: 7px;
-      background: var(--skeleton);
-      margin: 8px 0;
-      width: 85%;
+      height: 15px;
+      border-radius: 8px;
+      background: var(--hover);
       animation: pulse 1.4s ease-in-out infinite;
     }
-    .skeleton-line.short { width: 52%; }
-    @keyframes pulse { 50% { opacity: .45; } }
+    .skeleton-line.short { width: 58%; height: 13px; }
+    @keyframes pulse {
+      50% { opacity: .5; }
+    }
 
+    /* Pagination */
     .pages {
       display: flex;
       justify-content: center;
@@ -254,9 +461,100 @@
       flex-wrap: wrap;
       margin: 18px 0 30px;
     }
+    .pages button { min-width: 40px; height: 40px; padding: 0 10px; }
+    .pages [aria-current] {
+      background: var(--active);
+      border-color: var(--active);
+      color: #ffffff;
+    }
 
-    .pages button { justify-content: center; min-width: 40px; height: 40px; padding: 0 10px; }
-    .pages [aria-current] { background: var(--active); border-color: var(--active); color: #ffffff; }
+    /* In-page Video Player Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 11, 18, .82);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 18px;
+      z-index: 100;
+    }
+    .modal-backdrop[hidden] { display: none; }
+
+    .modal-box {
+      width: min(920px, 100%);
+      max-height: 94vh;
+      overflow-y: auto;
+      background: var(--paper);
+      color: var(--fg);
+      border: 1px solid var(--edge);
+      border-radius: 22px;
+      padding: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
+    }
+
+    .modal-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+      border-radius: 14px;
+      overflow: hidden;
+    }
+    .modal-player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 14px;
+    }
+    .modal-title { margin: 0; font-size: clamp(17px, 2.3vw, 21px); line-height: 1.35; }
+    .modal-channel {
+      background: none;
+      border: 0;
+      padding: 0;
+      height: auto;
+      color: var(--red);
+      font-size: 14px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+    .modal-channel:hover { background: none; text-decoration: underline; }
+
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px solid var(--edge);
+    }
+    .modal-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .modal-close { width: 40px; height: 40px; padding: 0; flex-shrink: 0; font-size: 18px; }
+    .modal-ext {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 40px;
+      padding: 0 15px;
+      border-radius: 20px;
+      background: #f13d39;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .modal-ext:hover { background: #d62d2a; color: #ffffff; }
 
     #status:empty { display: none; }
     #status { margin-bottom: 16px; font-size: 14px; }
@@ -268,7 +566,9 @@
       margin-top: 38px;
       color: var(--grey);
       font-size: 14px;
+      flex-wrap: wrap;
     }
+    .shortcuts-hint { font-size: 12px; opacity: .8; }
 
     @media (max-width: 850px) {
       .tools { grid-template-columns: 1fr 1fr; }
@@ -277,32 +577,35 @@
     }
 
     @media (max-width: 730px) {
-      header { flex-direction: column-reverse; text-align: center; padding: 12px 5px 26px; }
-      svg { width: 175px; }
+      header { flex-direction: column-reverse; text-align: center; padding: 16px 12px 26px; }
+      header svg { width: 175px; }
       nav { height: 70px; }
       header p { font-size: 16px; }
-      section { margin-top: 10px; }
+      section { margin-top: 12px; }
     }
 
     @media (max-width: 520px) {
+      .tools { grid-template-columns: 1fr 1fr; }
       .tools label:nth-child(-n+2) { grid-column: 1 / -1; }
       .pages { gap: 4px; }
       .pages button { padding: 0 6px; min-width: 34px; }
       nav { gap: 7px; }
       nav b { font-size: 23px; }
       nav button { padding: 0 12px; }
+      main.list-view .cover { width: 104px; }
+      .modal-box { padding: 14px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      svg, .skeleton-box, .skeleton-line { animation: none; }
+      header svg, .skeleton-box, .skeleton-line { animation: none; }
     }
   </style>
 </head>
 <body>
   <nav>
     <b><i>▶</i>Replay</b>
-    <button id="theme" aria-label="Night mode">☾</button>
-    <button id="share">Share</button>
+    <button id="theme" type="button" aria-label="Night mode">☾</button>
+    <button id="share" type="button">Share</button>
   </nav>
 
   <header>
@@ -335,12 +638,21 @@
 
   <section id="library">
     <h2>All videos <em id="count">…</em></h2>
-    <button id="refresh">Refresh</button>
+    <div class="section-actions">
+      <button id="surprise" type="button" title="Pick a random video (Shift+R)">🎲 Surprise me</button>
+      <button id="refresh" type="button">Refresh</button>
+    </div>
   </section>
 
   <div class="tools">
-    <label>Search<input id="query" type="search" placeholder="Video title or channel"></label>
-    <label>Channel<select id="channel"><option value="">All channels</option></select></label>
+    <label>Search
+      <input id="query" type="search" placeholder="Video title or channel">
+    </label>
+    <label>Channel
+      <select id="channel">
+        <option value="">All channels</option>
+      </select>
+    </label>
     <label>Sort by
       <select id="sort">
         <option value="feed">YouTube order</option>
@@ -360,20 +672,71 @@
     </label>
   </div>
 
+  <!-- Top Channels Quick-Filter Chips -->
+  <div id="chips" class="chips" aria-label="Top channels"></div>
+
   <div class="meta">
     <span id="range" aria-live="polite"></span>
-    <button id="reset">Reset filters</button>
+    <div class="meta-actions">
+      <button id="pinnedToggle" type="button" class="pill-btn" aria-pressed="false">★ Pinned (0)</button>
+      <button id="viewToggle" type="button" class="pill-btn" aria-pressed="false" title="Toggle Grid / Compact List view">☰ List</button>
+      <button id="playAll" type="button" class="pill-btn play-all-btn" disabled title="Open up to 50 filtered videos as a YouTube queue">▶ Play all</button>
+      <details id="exportMenu" class="export-menu">
+        <summary>Export ▾</summary>
+        <div class="export-list">
+          <button type="button" data-export="json">Download JSON</button>
+          <button type="button" data-export="csv">Download CSV</button>
+          <button type="button" data-export="md">Download Markdown</button>
+        </div>
+      </details>
+      <button id="reset" type="button">Reset filters</button>
+    </div>
   </div>
 
   <p id="status" role="status">Loading YouTube likes…</p>
   <main></main>
   <div class="pages" role="navigation" aria-label="Video pages"></div>
 
-  <footer>Replay · YouTube favourites<a href="#">Back to top</a></footer>
+  <!-- In-Page Video Player Modal -->
+  <div id="playerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-box">
+      <div class="modal-player">
+        <iframe
+          id="modalFrame"
+          title="YouTube video player"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+      <div class="modal-head">
+        <div>
+          <h3 id="modalTitle" class="modal-title"></h3>
+          <button id="modalChannel" class="modal-channel" type="button" title="Filter by this channel"></button>
+        </div>
+        <button id="modalClose" class="modal-close" type="button" aria-label="Close player">✕</button>
+      </div>
+      <div class="modal-bar">
+        <div class="modal-nav">
+          <button id="modalPrev" type="button">← Prev</button>
+          <button id="modalNext" type="button">Next →</button>
+          <button id="modalPin" type="button" aria-pressed="false">☆ Pin</button>
+        </div>
+        <a id="modalYoutube" class="modal-ext" href="#" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <span>Replay · YouTube favourites</span>
+    <span class="shortcuts-hint">Shortcuts: / search · ←/→ page · Shift+R random · Esc close</span>
+    <a href="#">Back to top</a>
+  </footer>
 
   <script>
     const FEED_URL = 'https://script.google.com/macros/s/AKfycbwA6Bg-LTOuQpCDZt2sOmr5z5hO8JyEooruHMlzL3lJwytaD2iChDdkv62bj311VaZ9wA/exec?format=json';
     const CACHE_KEY = 'replay:public-likes:v1';
+    const PINS_KEY = 'replay:pins:v1';
+    const VIEW_KEY = 'replayView';
     const REFRESH_INTERVAL = 15 * 60 * 1000; // 15 minutes
 
     const get = id => document.getElementById(id);
@@ -384,14 +747,55 @@
     const compare = (a, b) => collator.compare(a, b);
     const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-    // videos stores normalized objects: { id, title, channel, search }
-    let videos = [];
-    let rawRows = [];
+    // Inject lightweight PWA manifest dynamically so Replay is installable from a single file
+    (function setupPWA() {
+      try {
+        const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 192"><rect width="192" height="192" rx="44" fill="#201f30"/><rect x="34" y="48" width="124" height="96" rx="22" fill="#f13d39"/><path fill="#fff" d="M80 72 L124 96 L80 120 Z"/></svg>`;
+        const manifest = {
+          name: 'Replay · My liked videos',
+          short_name: 'Replay',
+          start_url: location.href.split('#')[0],
+          display: 'standalone',
+          background_color: '#101017',
+          theme_color: '#201f30',
+          icons: [{ src: 'data:image/svg+xml,' + encodeURIComponent(iconSvg), sizes: '192x192', type: 'image/svg+xml' }]
+        };
+        const link = document.createElement('link');
+        link.rel = 'manifest';
+        link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' }));
+        document.head.appendChild(link);
+      } catch {}
+    })();
+
+    // App state
+    let videos = [];       // Normalized: { id, title, channel, search }
+    let rawRows = [];      // Original [id, title, channel] rows for compact cache storage
+    let filteredRows = []; // Current filtered & sorted list
     let page = 1;
+    let totalPages = 1;
+    let pinnedOnly = false;
+    let listView = false;
+    let pinnedIds = new Set();
+    let modalIndex = -1;
+    let pendingChannelFromUrl = '';
     let stopPreview = () => {};
     let checkedAt = 0;
     let signature = '';
     let pending = false;
+
+    // Load saved pins and view preference
+    try {
+      const savedPins = JSON.parse(localStorage.getItem(PINS_KEY));
+      if (Array.isArray(savedPins)) pinnedIds = new Set(savedPins.filter(x => typeof x === 'string'));
+    } catch {}
+
+    try {
+      listView = localStorage.getItem(VIEW_KEY) === 'list';
+    } catch {}
+
+    function savePins() {
+      try { localStorage.setItem(PINS_KEY, JSON.stringify([...pinnedIds])); } catch {}
+    }
 
     // Theme management
     function setTheme(dark) {
@@ -409,6 +813,60 @@
       try { localStorage.setItem('replayTheme', dark ? 'dark' : 'light'); } catch {}
     };
 
+    // Grid / Compact List view toggle
+    function applyViewMode() {
+      main.classList.toggle('list-view', listView);
+      const btn = get('viewToggle');
+      btn.textContent = listView ? '⊞ Grid' : '☰ List';
+      btn.setAttribute('aria-pressed', String(listView));
+    }
+    applyViewMode();
+
+    // Sync state from URL query parameters on initial load
+    function loadStateFromUrl() {
+      const params = new URLSearchParams(location.search);
+      if (params.has('q')) get('query').value = params.get('q');
+      if (params.has('ch')) pendingChannelFromUrl = params.get('ch');
+      if (params.has('sort')) {
+        const s = params.get('sort');
+        if (['feed', 'reverse', 'az', 'za', 'channel'].includes(s)) get('sort').value = s;
+      }
+      if (params.has('size')) {
+        const sz = params.get('size');
+        if (['12', '24', '48', '96'].includes(sz)) get('size').value = sz;
+      }
+      if (params.has('page')) {
+        const p = Number(params.get('page'));
+        if (Number.isInteger(p) && p > 0) page = p;
+      }
+      if (params.get('pinned') === '1') pinnedOnly = true;
+      if (params.get('view') === 'list') { listView = true; applyViewMode(); }
+      else if (params.get('view') === 'grid') { listView = false; applyViewMode(); }
+    }
+
+    // Sync active filters to URL without cluttering browser history
+    function syncUrl() {
+      try {
+        const params = new URLSearchParams();
+        const q = get('query').value.trim();
+        const ch = get('channel').value;
+        const sort = get('sort').value;
+        const size = get('size').value;
+
+        if (q) params.set('q', q);
+        if (ch) params.set('ch', ch);
+        if (sort !== 'feed') params.set('sort', sort);
+        if (size !== '24') params.set('size', size);
+        if (page > 1) params.set('page', String(page));
+        if (pinnedOnly) params.set('pinned', '1');
+        if (listView) params.set('view', 'list');
+
+        const qs = params.toString();
+        const nextUrl = location.pathname + (qs ? '?' + qs : '') + location.hash;
+        history.replaceState(null, '', nextUrl);
+      } catch {}
+    }
+
     // Show lightweight skeleton cards on first-ever visit before any cache exists
     function showSkeletons(count = 6) {
       const frag = document.createDocumentFragment();
@@ -421,43 +879,186 @@
       main.replaceChildren(frag);
     }
 
-    // Populate channel dropdown
+    // Populate channel dropdown and Top Channels quick-filter chips
     function populateChannels() {
       const select = get('channel');
-      const previous = select.value;
-      const names = [...new Set(videos.map(v => v.channel).filter(Boolean))].sort(compare);
+      const previous = pendingChannelFromUrl || select.value;
+      const counts = new Map();
+
+      for (const v of videos) {
+        if (v.channel) counts.set(v.channel, (counts.get(v.channel) || 0) + 1);
+      }
+
+      const names = [...counts.keys()].sort(compare);
       select.replaceChildren(
         new Option('All channels', ''),
-        ...names.map(name => new Option(name, name))
+        ...names.map(name => new Option(`${name} (${counts.get(name)})`, name))
       );
+
       select.value = previous;
       if (select.selectedIndex < 0) select.selectedIndex = 0;
+      pendingChannelFromUrl = '';
+
+      // Render top 7 channels as clickable chips
+      const top = [...counts.entries()]
+        .sort((a, b) => b[1] - a[1] || compare(a[0], b[0]))
+        .slice(0, 7);
+
+      const chipsEl = get('chips');
+      const frag = document.createDocumentFragment();
+      for (const [name, cnt] of top) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'chip';
+        btn.dataset.channel = name;
+        btn.setAttribute('aria-pressed', String(select.value === name));
+        const countSpan = document.createElement('span');
+        countSpan.textContent = String(cnt);
+        btn.append(name + ' ', countSpan);
+        btn.onclick = () => {
+          select.value = select.value === name ? '' : name;
+          resetPage();
+        };
+        frag.appendChild(btn);
+      }
+      chipsEl.replaceChildren(frag);
     }
 
-    // Build a single video card using lightweight WebP 16:9 thumbnails + intent-delayed hover previews
-    function createCard(video, index) {
+    function updateChipStates() {
+      const activeCh = get('channel').value;
+      for (const btn of get('chips').children) {
+        btn.setAttribute('aria-pressed', String(btn.dataset.channel === activeCh));
+      }
+    }
+
+    function togglePin(id) {
+      if (pinnedIds.has(id)) pinnedIds.delete(id);
+      else pinnedIds.add(id);
+      savePins();
+
+      if (pinnedOnly) {
+        const wasOpenId = modalIndex >= 0 && filteredRows[modalIndex] ? filteredRows[modalIndex].id : null;
+        render();
+        if (wasOpenId && !get('playerModal').hidden) {
+          const nextIdx = filteredRows.findIndex(v => v.id === wasOpenId);
+          if (nextIdx >= 0) {
+            modalIndex = nextIdx;
+            get('modalPrev').disabled = modalIndex <= 0;
+            get('modalNext').disabled = modalIndex >= filteredRows.length - 1;
+          } else {
+            closeModal();
+          }
+        }
+      } else {
+        updatePinUI();
+      }
+    }
+
+    function updatePinUI() {
+      const validPinCount = videos.reduce((acc, v) => acc + (pinnedIds.has(v.id) ? 1 : 0), 0);
+      const toggleBtn = get('pinnedToggle');
+      toggleBtn.textContent = `★ Pinned (${validPinCount})`;
+      toggleBtn.setAttribute('aria-pressed', String(pinnedOnly));
+
+      for (const btn of main.querySelectorAll('.pin-btn')) {
+        const isPinned = pinnedIds.has(btn.dataset.id);
+        btn.textContent = isPinned ? '★' : '☆';
+        btn.setAttribute('aria-pressed', String(isPinned));
+        btn.title = isPinned ? 'Unpin video' : 'Pin video';
+      }
+
+      if (modalIndex >= 0 && filteredRows[modalIndex]) {
+        const isPinned = pinnedIds.has(filteredRows[modalIndex].id);
+        const mp = get('modalPin');
+        mp.textContent = isPinned ? '★ Pinned' : '☆ Pin';
+        mp.setAttribute('aria-pressed', String(isPinned));
+      }
+    }
+
+    // In-Page Video Player Modal logic
+    function openModal(indexInFiltered) {
+      if (!filteredRows.length) return;
+      modalIndex = Math.max(0, Math.min(filteredRows.length - 1, indexInFiltered));
+      const v = filteredRows[modalIndex];
+      stopPreview();
+
+      get('modalFrame').src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
+      get('modalTitle').textContent = v.title;
+      const chBtn = get('modalChannel');
+      chBtn.textContent = v.channel || 'Unknown channel';
+      chBtn.disabled = !v.channel;
+      get('modalYoutube').href = `https://www.youtube.com/watch?v=${v.id}`;
+      get('modalPrev').disabled = modalIndex <= 0;
+      get('modalNext').disabled = modalIndex >= filteredRows.length - 1;
+
+      updatePinUI();
+      get('playerModal').hidden = false;
+      document.body.style.overflow = 'hidden';
+      get('modalClose').focus();
+    }
+
+    function closeModal() {
+      const modal = get('playerModal');
+      if (modal.hidden) return;
+      modal.hidden = true;
+      get('modalFrame').src = 'about:blank';
+      document.body.style.overflow = '';
+      modalIndex = -1;
+    }
+
+    get('modalClose').onclick = closeModal;
+    get('playerModal').onclick = (e) => {
+      if (e.target === get('playerModal')) closeModal();
+    };
+    get('modalPrev').onclick = () => { if (modalIndex > 0) openModal(modalIndex - 1); };
+    get('modalNext').onclick = () => { if (modalIndex < filteredRows.length - 1) openModal(modalIndex + 1); };
+    get('modalPin').onclick = () => {
+      if (modalIndex >= 0 && filteredRows[modalIndex]) togglePin(filteredRows[modalIndex].id);
+    };
+    get('modalChannel').onclick = () => {
+      if (modalIndex < 0 || !filteredRows[modalIndex]?.channel) return;
+      const ch = filteredRows[modalIndex].channel;
+      closeModal();
+      get('channel').value = ch;
+      resetPage();
+      get('library').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    // Build a single video card with WebP thumbnail, hover preview, modal trigger, and pin button
+    function createCard(video, indexInPage, indexInFiltered) {
       const { id, title, channel } = video;
+      const article = document.createElement('article');
       const a = document.createElement('a');
       const cover = document.createElement('span');
       const img = new Image();
+      const info = document.createElement('div');
       const name = document.createElement('strong');
       const p = document.createElement('p');
+      const pinBtn = document.createElement('button');
 
-      // Use 320x180 16:9 WebP (~6-10 KB vs ~35 KB hqdefault.jpg) with automatic JPG fallback
-      const webpSrc = `https://i.ytimg.com/vi_webp/${id}/mqdefault.webp`;
-      const jpgSrc = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
-      let originalSrc = webpSrc;
-
+      article.className = 'card';
+      a.className = 'card-link';
       a.href = `https://www.youtube.com/watch?v=${id}`;
       a.target = '_blank';
       a.rel = 'noreferrer';
 
+      // Open in-page modal on normal left-click; allow Ctrl/Cmd/Shift-click to open YouTube tab
+      a.onclick = (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
+        e.preventDefault();
+        openModal(indexInFiltered);
+      };
+
+      const webpSrc = `https://i.ytimg.com/vi_webp/${id}/mqdefault.webp`;
+      const jpgSrc = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+      let originalSrc = webpSrc;
+
       cover.className = 'cover';
       img.width = 320;
       img.height = 180;
-      img.loading = index < 3 ? 'eager' : 'lazy';
+      img.loading = indexInPage < 3 ? 'eager' : 'lazy';
       img.decoding = 'async';
-      if (index === 0) img.fetchPriority = 'high';
+      if (indexInPage === 0) img.fetchPriority = 'high';
       img.alt = '';
       img.src = webpSrc;
       img.onerror = () => {
@@ -467,12 +1068,27 @@
         }
       };
 
+      info.className = 'card-info';
       name.textContent = title;
       p.textContent = channel;
+      info.append(name, p);
       cover.append(img);
-      a.append(cover, name, p);
+      a.append(cover, info);
 
-      // Hover preview with 250ms intent delay so fast mouse sweeps don't spam network requests
+      const isPinned = pinnedIds.has(id);
+      pinBtn.type = 'button';
+      pinBtn.className = 'pin-btn';
+      pinBtn.dataset.id = id;
+      pinBtn.textContent = isPinned ? '★' : '☆';
+      pinBtn.setAttribute('aria-pressed', String(isPinned));
+      pinBtn.setAttribute('aria-label', isPinned ? `Unpin ${title}` : `Pin ${title}`);
+      pinBtn.title = isPinned ? 'Unpin video' : 'Pin video';
+      pinBtn.onclick = (e) => {
+        e.stopPropagation();
+        togglePin(id);
+      };
+
+      // Hover preview with 250ms intent delay
       a.onpointerenter = (e) => {
         if (e.pointerType !== 'mouse' || reducedMotion.matches) return;
         stopPreview();
@@ -496,7 +1112,7 @@
             const f = frames[frameIndex++ % 3];
             if (f.naturalWidth >= 120) {
               img.src = f.src;
-              a.classList.add('preview');
+              article.classList.add('preview');
             }
             previewTimer = setTimeout(tick, 850);
           };
@@ -508,13 +1124,14 @@
           clearTimeout(intentTimer);
           clearTimeout(previewTimer);
           img.src = originalSrc;
-          a.classList.remove('preview');
+          article.classList.remove('preview');
           stopPreview = () => {};
         };
       };
 
       a.onpointerleave = () => stopPreview();
-      return a;
+      article.append(a, pinBtn);
+      return article;
     }
 
     // Filter, sort, paginate, and render cards
@@ -526,8 +1143,8 @@
       const sort = get('sort').value;
       const size = Number(get('size').value);
 
-      // Uses precomputed lowercase `v.search` string for fast filtering
       const rows = videos.filter(v =>
+        (!pinnedOnly || pinnedIds.has(v.id)) &&
         (!ch || v.channel === ch) &&
         (words.length === 0 || words.every(w => v.search.includes(w)))
       );
@@ -541,37 +1158,48 @@
         rows.sort((a, b) => compare(a.channel, b.channel) || compare(a.title, b.title));
       }
 
+      filteredRows = rows;
       const total = rows.length;
-      const last = Math.max(1, Math.ceil(total / size));
-      page = Math.min(last, Math.max(1, page));
+      totalPages = Math.max(1, Math.ceil(total / size));
+      page = Math.min(totalPages, Math.max(1, page));
       const start = (page - 1) * size;
 
       get('count').textContent = videos.length;
       get('range').textContent = total
-        ? `${start + 1}–${Math.min(start + size, total)} of ${total} · Page ${page} of ${last}`
+        ? `${start + 1}–${Math.min(start + size, total)} of ${total} · Page ${page} of ${totalPages}`
         : '0 results';
+
+      const playAllBtn = get('playAll');
+      const queueCount = Math.min(total, 50);
+      playAllBtn.disabled = queueCount === 0;
+      playAllBtn.textContent = queueCount ? `▶ Play all (${queueCount})` : '▶ Play all';
+
+      updateChipStates();
+      updatePinUI();
+      syncUrl();
 
       if (!total) {
         main.textContent = videos.length
-          ? 'No matches. Try another search or reset filters.'
+          ? (pinnedOnly ? 'No pinned videos match your current filters.' : 'No matches. Try another search or reset filters.')
           : 'No public likes yet.';
       } else {
         const frag = document.createDocumentFragment();
         const slice = rows.slice(start, start + size);
         for (let i = 0; i < slice.length; i++) {
-          frag.appendChild(createCard(slice[i], i));
+          frag.appendChild(createCard(slice[i], i, start + i));
         }
         main.replaceChildren(frag);
       }
 
       pager.replaceChildren();
-      if (last === 1) return;
+      if (totalPages === 1) return;
 
       const pagerFrag = document.createDocumentFragment();
       function addPageButton(label, target) {
         const b = document.createElement('button');
+        b.type = 'button';
         b.textContent = label;
-        b.disabled = target < 1 || target > last;
+        b.disabled = target < 1 || target > totalPages;
         if (target === page) b.setAttribute('aria-current', 'page');
         b.onclick = () => {
           page = target;
@@ -585,8 +1213,8 @@
 
       addPageButton('Prev', page - 1);
       let prior = 0;
-      for (let n = 1; n <= last; n++) {
-        if (n !== 1 && n !== last && Math.abs(page - n) > 1) continue;
+      for (let n = 1; n <= totalPages; n++) {
+        if (n !== 1 && n !== totalPages && Math.abs(page - n) > 1) continue;
         if (prior && n - prior > 1) pagerFrag.append('…');
         addPageButton(String(n), n);
         prior = n;
@@ -600,7 +1228,54 @@
       render();
     }
 
-    // Debounce search input (150ms) so fast typing doesn't thrash DOM or cancel image loads
+    // Surprise Me: pick a random video from filtered list and open in modal
+    function pickRandomVideo() {
+      if (!filteredRows.length) return;
+      const randomIdx = Math.floor(Math.random() * filteredRows.length);
+      openModal(randomIdx);
+    }
+
+    // Export currently filtered videos as JSON, CSV, or Markdown
+    function exportFiltered(format) {
+      get('exportMenu').open = false;
+      if (!filteredRows.length) return;
+
+      let content = '';
+      let mime = 'text/plain;charset=utf-8';
+      const ext = format;
+
+      if (format === 'json') {
+        mime = 'application/json;charset=utf-8';
+        content = JSON.stringify(
+          filteredRows.map(v => ({ id: v.id, title: v.title, channel: v.channel, url: `https://www.youtube.com/watch?v=${v.id}` })),
+          null,
+          2
+        );
+      } else if (format === 'csv') {
+        mime = 'text/csv;charset=utf-8';
+        const esc = s => `"${String(s).replace(/"/g, '""')}"`;
+        content = 'Title,Channel,URL\n' + filteredRows
+          .map(v => `${esc(v.title)},${esc(v.channel)},${esc(`https://www.youtube.com/watch?v=${v.id}`)}`)
+          .join('\n');
+      } else {
+        mime = 'text/markdown;charset=utf-8';
+        content = '# Replay · Liked Videos\n\n' + filteredRows
+          .map(v => `- [${v.title.replace(/[\[\]]/g, '')}](https://www.youtube.com/watch?v=${v.id}) — ${v.channel}`)
+          .join('\n');
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `replay-videos.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    // Toolbar & control listeners
     let searchTimer = null;
     get('query').oninput = () => {
       clearTimeout(searchTimer);
@@ -611,15 +1286,86 @@
       get(key).onchange = resetPage;
     }
 
+    get('pinnedToggle').onclick = () => {
+      pinnedOnly = !pinnedOnly;
+      resetPage();
+    };
+
+    get('viewToggle').onclick = () => {
+      listView = !listView;
+      try { localStorage.setItem(VIEW_KEY, listView ? 'list' : 'grid'); } catch {}
+      applyViewMode();
+      syncUrl();
+    };
+
+    get('playAll').onclick = () => {
+      if (!filteredRows.length) return;
+      const ids = filteredRows.slice(0, 50).map(v => v.id).join(',');
+      window.open(`https://www.youtube.com/watch_videos?video_ids=${ids}`, '_blank', 'noopener,noreferrer');
+    };
+
+    get('surprise').onclick = pickRandomVideo;
+
+    for (const btn of document.querySelectorAll('[data-export]')) {
+      btn.onclick = () => exportFiltered(btn.dataset.export);
+    }
+
+    // Close export menu when clicking outside
+    document.addEventListener('click', (e) => {
+      const menu = get('exportMenu');
+      if (menu.open && !menu.contains(e.target)) menu.open = false;
+    });
+
     get('reset').onclick = () => {
       clearTimeout(searchTimer);
       get('query').value = '';
       get('channel').value = '';
       get('sort').value = 'feed';
+      pinnedOnly = false;
       resetPage();
     };
 
     get('refresh').onclick = () => load(true);
+
+    // Keyboard shortcuts: / search, Esc close/clear, ←/→ navigate, Shift+R random
+    document.addEventListener('keydown', (e) => {
+      const modalOpen = !get('playerModal').hidden;
+      const tag = document.activeElement?.tagName;
+      const typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
+
+      if (e.key === 'Escape') {
+        if (modalOpen) { closeModal(); return; }
+        if (get('exportMenu').open) { get('exportMenu').open = false; return; }
+        if (get('query').value) { get('query').value = ''; resetPage(); }
+        return;
+      }
+
+      if (modalOpen) {
+        if (e.key === 'ArrowLeft' && modalIndex > 0) openModal(modalIndex - 1);
+        else if (e.key === 'ArrowRight' && modalIndex < filteredRows.length - 1) openModal(modalIndex + 1);
+        return;
+      }
+
+      if (typing) return;
+
+      if (e.key === '/') {
+        e.preventDefault();
+        get('query').focus();
+        get('query').select();
+      } else if (e.shiftKey && e.key.toLowerCase() === 'r') {
+        e.preventDefault();
+        pickRandomVideo();
+      } else if (e.key === 'ArrowLeft' && page > 1) {
+        page--;
+        render();
+        get('library').scrollIntoView();
+      } else if (e.key === 'ArrowRight' && page < totalPages) {
+        page++;
+        render();
+        get('library').scrollIntoView();
+      }
+    });
+
     document.addEventListener('visibilitychange', () => {
       if (document.hidden) stopPreview();
       else refreshIfDue();
@@ -627,10 +1373,10 @@
 
     // Validate feed and precompute lowercase search index once
     function validate(rows) {
-      if (!Array.isArray(rows)) throw new Error('Invalid feed');
-      const seen = new Set();
-      const validRaw = [];
-      const indexed = [];
+      if (!Array.isArray(rows)) throw Error('Invalid feed');
+      const ids = new Set();
+      const cleaned = [];
+      const normalized = [];
 
       for (const row of rows) {
         if (
@@ -639,47 +1385,44 @@
           !row.every(x => typeof x === 'string') ||
           !/^[-_a-zA-Z0-9]{11}$/.test(row[0])
         ) {
-          throw new Error('Invalid video');
+          throw Error('Invalid video');
         }
-        if (!seen.has(row[0])) {
-          seen.add(row[0]);
-          validRaw.push(row);
-          indexed.push({
+        if (!ids.has(row[0])) {
+          ids.add(row[0]);
+          cleaned.push(row);
+          normalized.push({
             id: row[0],
             title: row[1],
             channel: row[2],
-            search: `${row[1]} ${row[2]} ${row[0]}`.toLowerCase()
+            search: (row[1] + ' ' + row[2] + ' ' + row[0]).toLowerCase()
           });
         }
       }
-      return { validRaw, indexed };
+      return { cleaned, normalized };
     }
 
     function showList(rows) {
-      const { validRaw, indexed } = validate(rows);
-      const key = JSON.stringify(validRaw);
+      const { cleaned, normalized } = validate(rows);
+      const key = JSON.stringify(cleaned);
       if (signature !== key) {
-        rawRows = validRaw;
-        videos = indexed;
+        rawRows = cleaned;
+        videos = normalized;
+        signature = key;
         populateChannels();
         render();
-        signature = key;
       }
     }
 
-    // Stale-While-Revalidate cache restore:
-    // Always render cached videos immediately (0ms), even if older than 15 minutes!
+    // Stale-while-revalidate: restore cache immediately even if older than 15 minutes
     function restore() {
       try {
         const saved = JSON.parse(localStorage.getItem(CACHE_KEY));
         if (!saved || !Array.isArray(saved.rows)) return { hasCache: false, isFresh: false };
-
         showList(saved.rows);
-        const age = Date.now() - saved.time;
-        const isFresh = Number.isFinite(age) && age >= 0 && age < REFRESH_INTERVAL;
-        checkedAt = isFresh ? saved.time : 0;
-        get('status').textContent = isFresh ? '' : 'Updating in background…';
-        return { hasCache: true, isFresh };
+        checkedAt = Number(saved.time) || 0;
+        get('status').textContent = '';
+        const age = Date.now() - checkedAt;
+        return { hasCache: true, isFresh: Number.isFinite(age) && age >= 0 && age < REFRESH_INTERVAL };
       } catch {
         try { localStorage.removeItem(CACHE_KEY); } catch {}
         return { hasCache: false, isFresh: false };
@@ -690,15 +1433,16 @@
       if (pending) return;
       pending = true;
       get('refresh').disabled = true;
-      if (manual && signature) get('status').textContent = 'Refreshing…';
+      if (manual && signature) get('status').textContent = 'Refreshing YouTube likes…';
 
       const controller = new AbortController();
       const timer = setTimeout(() => controller.abort(), 45000);
 
       try {
-        const res = await fetch(FEED_URL, { credentials: 'omit', signal: controller.signal });
-        if (!res.ok) throw new Error('Feed unavailable');
-        showList(await res.json());
+        const r = await fetch(FEED_URL, { credentials: 'omit', signal: controller.signal });
+        if (!r.ok) throw Error('Feed unavailable');
+        const data = await r.json();
+        showList(data);
         checkedAt = Date.now();
         get('status').textContent = '';
         try {
@@ -706,7 +1450,7 @@
         } catch {}
       } catch {
         get('status').textContent = signature
-          ? 'Showing saved videos. Refresh failed—try again later.'
+          ? 'Showing saved videos. Refresh failed. Try again.'
           : 'Couldn’t load YouTube likes. Select Refresh to retry.';
       } finally {
         clearTimeout(timer);
@@ -715,15 +1459,32 @@
       }
     }
 
-    // Share link without blocking prompt() dialogs
+    // Share current filtered URL with clipboard API + execCommand fallback
     get('share').onclick = async () => {
       const shareBtn = get('share');
       const url = location.href.split('#')[0];
+      let copied = false;
+
       try {
         await navigator.clipboard.writeText(url);
+        copied = true;
+      } catch {
+        try {
+          const ta = document.createElement('textarea');
+          ta.value = url;
+          ta.setAttribute('readonly', '');
+          ta.style.cssText = 'position:fixed;left:-9999px;opacity:0';
+          document.body.appendChild(ta);
+          ta.select();
+          copied = document.execCommand('copy');
+          ta.remove();
+        } catch {}
+      }
+
+      if (copied) {
         shareBtn.textContent = 'Copied';
         setTimeout(() => { shareBtn.textContent = 'Share'; }, 2000);
-      } catch {
+      } else {
         get('status').textContent = `Copy this link to share: ${url}`;
       }
     };
@@ -735,9 +1496,11 @@
     }
 
     // Boot sequence:
-    // 1. Restore cache immediately (stale or fresh)
-    // 2. Show skeletons only if there's no cache at all
-    // 3. Only hit Google Apps Script if cache is missing or stale (> 15 min)
+    // 1. Apply any filters from URL query params
+    // 2. Restore cache immediately (stale or fresh)
+    // 3. Show skeletons only if there's no cache at all
+    // 4. Only hit Google Apps Script if cache is missing or stale (> 15 min)
+    loadStateFromUrl();
     const { hasCache, isFresh } = restore();
     if (!hasCache) showSkeletons(6);
     if (!isFresh) load();
