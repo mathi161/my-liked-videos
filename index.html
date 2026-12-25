@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
+  <!-- Required by YouTube embeds to send the page origin and prevent Error 153 -->
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <!-- Preconnect to data and thumbnail origins for faster handshakes -->
   <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
   <link rel="preconnect" href="https://script.google.com" crossorigin>
@@ -62,13 +64,13 @@
       gap: 10px;
     }
 
-    nav { height: 90px; }
+    nav { height: 64px; }
     nav b {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      font-size: 27px;
-      letter-spacing: -1.5px;
+      font-size: 25px;
+      letter-spacing: -1.3px;
       margin-right: auto;
     }
 
@@ -77,8 +79,8 @@
       color: #ffffff;
       background: #f13d39;
       border-radius: 10px;
-      padding: 6px 12px;
-      font-size: 16px;
+      padding: 6px 11px;
+      font-size: 15px;
       line-height: 1;
     }
 
@@ -114,75 +116,105 @@
 
     #theme { font-size: 20px; width: 44px; padding: 0; }
 
+    /* Compact top banner with integrated action buttons */
     header {
       background: radial-gradient(ellipse at 85% 95%, #643145, transparent 48%), #201f30;
       color: #ffffff;
-      border-radius: 26px;
-      padding: 42px 6%;
+      border-radius: 22px;
+      padding: 20px 26px;
+      gap: 20px;
       overflow: hidden;
-      min-height: 274px;
     }
 
     header small {
       font-weight: 700;
       letter-spacing: 2px;
       color: #ffb3af;
-      font-size: 12px;
+      font-size: 11px;
     }
 
     h1 {
-      font-size: clamp(38px, 5.4vw, 76px);
-      letter-spacing: -.065em;
-      line-height: 1.04;
-      margin: 18px 0 10px;
+      font-size: clamp(24px, 3.4vw, 38px);
+      letter-spacing: -.05em;
+      line-height: 1.08;
+      margin: 6px 0 4px;
     }
 
     h1 span { color: #ff5752; }
     p { color: var(--grey); line-height: 1.5; margin: 6px 0; }
-    header p { color: #dedce8; font-size: 18px; }
+    header p { color: #dedce8; font-size: 15px; margin: 0; }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .header-actions button {
+      height: 38px;
+      padding: 0 15px;
+      font-size: 14px;
+      border-radius: 999px;
+    }
+
+    .header-actions .banner-btn {
+      background: rgba(255, 255, 255, .12);
+      border-color: rgba(255, 255, 255, .2);
+      color: #ffffff;
+    }
+
+    .header-actions .banner-btn:hover {
+      background: rgba(255, 255, 255, .22);
+    }
+
+    .header-actions .play-all-btn:disabled {
+      background: rgba(255, 255, 255, .1);
+      border-color: rgba(255, 255, 255, .16);
+      color: rgba(255, 255, 255, .55);
+    }
 
     header svg {
-      width: 31%;
+      width: clamp(110px, 15%, 155px);
       flex-shrink: 0;
       animation: float 6s ease-in-out infinite;
     }
 
     @keyframes float {
-      50% { transform: translateY(-8px) rotate(4deg); }
+      50% { transform: translateY(-6px) rotate(3deg); }
     }
 
-    section { margin: 24px 0 6px; flex-wrap: wrap; }
-    h2 { letter-spacing: -.8px; margin: 10px 0; margin-right: auto; }
+    /* Section heading and filter bar */
+    section { margin: 18px 0 6px; flex-wrap: wrap; }
+    #library { scroll-margin-top: 12px; }
+    h2 { letter-spacing: -.8px; margin: 8px auto 8px 0; font-size: 22px; }
     em {
-      font: 600 15px system-ui, Arial, sans-serif;
+      font: 600 14px system-ui, Arial, sans-serif;
       border-radius: 25px;
-      padding: 5px 11px;
+      padding: 4px 10px;
       vertical-align: middle;
     }
 
-    /* Filter toolbar */
     .tools {
       display: grid;
       grid-template-columns: 2fr 1.2fr 1fr .85fr;
       gap: 12px;
-      margin-top: 8px;
     }
-
     .tools label {
       display: grid;
-      gap: 7px;
+      gap: 6px;
       color: var(--grey);
       font-size: 14px;
       min-width: 0;
     }
-
     .tools input { width: 100%; }
 
-    /* Top channels quick-filter chips */
+    /* Top Channels quick-filter chips */
     .chips {
       display: flex;
-      gap: 8px;
       flex-wrap: wrap;
+      gap: 8px;
       margin: 12px 0 4px;
     }
     .chips:empty { display: none; }
@@ -202,24 +234,24 @@
       color: #ffffff;
     }
 
-    /* Action controls in section header and meta bar */
-    .section-actions, .meta-actions {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
+    /* Meta bar and toolbar buttons */
     .meta {
       display: flex;
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      min-height: 52px;
+      min-height: 50px;
       padding: 6px 0;
       gap: 10px;
       font-size: 14px;
       color: var(--grey);
+    }
+
+    .meta-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     #reset {
@@ -229,7 +261,7 @@
       padding: 0 6px;
       height: 36px;
     }
-    #reset:hover { text-decoration: underline; }
+    #reset:hover { text-decoration: underline; background: none; }
 
     .pill-btn {
       height: 36px;
@@ -249,11 +281,6 @@
       color: #ffffff;
     }
     .play-all-btn:hover { background: #d62d2a; color: #ffffff; }
-    .play-all-btn:disabled {
-      background: var(--paper);
-      border-color: var(--edge);
-      color: var(--grey);
-    }
 
     /* Export dropdown menu */
     .export-menu { position: relative; }
@@ -284,7 +311,7 @@
       border: 1px solid var(--edge);
       border-radius: 16px;
       padding: 6px;
-      min-width: 160px;
+      min-width: 165px;
       box-shadow: 0 12px 30px rgba(0, 0, 0, .18);
       z-index: 20;
       display: grid;
@@ -299,6 +326,33 @@
       font-size: 13px;
       font-weight: 600;
     }
+
+    /* Active Related Banner */
+    .related-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 14px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      color: var(--grey);
+    }
+    .related-banner[hidden] { display: none; }
+    .related-banner strong { color: var(--fg); }
+    .related-banner button {
+      height: 32px;
+      padding: 0 12px;
+      font-size: 13px;
+      border-radius: 999px;
+    }
+
+    #status:empty { display: none; }
+    #status { margin-bottom: 14px; font-size: 14px; }
 
     /* Video grid */
     main {
@@ -319,12 +373,26 @@
     /* Card container with content-visibility for smooth large pages */
     .card {
       position: relative;
+      display: flex;
+      flex-direction: column;
       min-width: 0;
       content-visibility: auto;
-      contain-intrinsic-size: auto 255px;
+      contain-intrinsic-size: auto 285px;
     }
     .card-link { display: block; min-width: 0; }
     .card-info { min-width: 0; }
+
+    .related-btn {
+      align-self: flex-start;
+      height: 30px;
+      padding: 0 11px;
+      margin-top: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 999px;
+      color: var(--grey);
+    }
+    .related-btn:hover { color: var(--fg); }
 
     .cover {
       display: block;
@@ -398,7 +466,7 @@
       gap: 12px;
     }
     main.list-view .card {
-      display: flex;
+      flex-direction: row;
       align-items: center;
       gap: 12px;
       background: var(--paper);
@@ -408,48 +476,35 @@
       contain-intrinsic-size: auto 92px;
     }
     main.list-view .card-link {
+      flex: 1;
       display: flex;
       align-items: center;
       gap: 14px;
-      flex: 1;
       min-width: 0;
     }
     main.list-view .cover {
-      width: 132px;
+      width: 144px;
       flex-shrink: 0;
       margin-bottom: 0;
-      border-radius: 11px;
+      border-radius: 10px;
+    }
+    main.list-view .related-btn {
+      align-self: center;
+      margin-top: 0;
+      flex-shrink: 0;
     }
     main.list-view .pin-btn {
       position: static;
       flex-shrink: 0;
-      background: var(--bg);
-      color: var(--fg);
+      background: var(--hover);
       border-color: var(--edge);
+      color: var(--fg);
+      backdrop-filter: none;
     }
     main.list-view .pin-btn[aria-pressed="true"] {
       background: #ffb703;
       border-color: #ffb703;
       color: #1a1625;
-    }
-
-    /* Skeleton loaders for first visit */
-    .skeleton-card { display: grid; gap: 10px; }
-    .skeleton-box {
-      aspect-ratio: 16 / 9;
-      border-radius: 16px;
-      background: var(--hover);
-      animation: pulse 1.4s ease-in-out infinite;
-    }
-    .skeleton-line {
-      height: 15px;
-      border-radius: 8px;
-      background: var(--hover);
-      animation: pulse 1.4s ease-in-out infinite;
-    }
-    .skeleton-line.short { width: 58%; height: 13px; }
-    @keyframes pulse {
-      50% { opacity: .5; }
     }
 
     /* Pagination */
@@ -461,53 +516,44 @@
       flex-wrap: wrap;
       margin: 18px 0 30px;
     }
-    .pages button { min-width: 40px; height: 40px; padding: 0 10px; }
+    .pages button {
+      min-width: 40px;
+      height: 40px;
+      padding: 0 10px;
+    }
     .pages [aria-current] {
       background: var(--active);
       border-color: var(--active);
       color: #ffffff;
     }
 
-    /* In-page Video Player Modal */
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(12, 11, 18, .82);
-      backdrop-filter: blur(6px);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      z-index: 100;
+    /* Skeleton loading cards */
+    .skeleton-card { display: grid; gap: 10px; }
+    .skeleton-box, .skeleton-line {
+      background: var(--hover);
+      border-radius: 12px;
+      animation: pulse 1.4s ease-in-out infinite;
     }
-    .modal-backdrop[hidden] { display: none; }
+    .skeleton-box { aspect-ratio: 16 / 9; border-radius: 16px; }
+    .skeleton-line { height: 16px; width: 88%; }
+    .skeleton-line.short { width: 52%; height: 13px; }
+    @keyframes pulse { 50% { opacity: .5; } }
 
-    .modal-box {
-      width: min(920px, 100%);
-      max-height: 94vh;
-      overflow-y: auto;
-      background: var(--paper);
-      color: var(--fg);
+    /* In-Page Video Player Modal */
+    dialog.modal {
+      width: min(920px, 94vw);
+      max-width: 94vw;
+      padding: 0;
       border: 1px solid var(--edge);
       border-radius: 22px;
-      padding: 18px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, .45);
-    }
-
-    .modal-player {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000000;
-      border-radius: 14px;
+      background: var(--paper);
+      color: var(--fg);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, .45);
       overflow: hidden;
     }
-    .modal-player iframe {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      border: 0;
+    dialog.modal::backdrop {
+      background: rgba(10, 10, 18, .75);
+      backdrop-filter: blur(5px);
     }
 
     .modal-head {
@@ -515,85 +561,152 @@
       align-items: flex-start;
       justify-content: space-between;
       gap: 12px;
-      margin-top: 14px;
+      padding: 16px 18px;
+      border-bottom: 1px solid var(--edge);
     }
-    .modal-title { margin: 0; font-size: clamp(17px, 2.3vw, 21px); line-height: 1.35; }
+    .modal-titles { min-width: 0; }
+    .modal-titles h3 {
+      margin: 0 0 4px;
+      font-size: 17px;
+      line-height: 1.35;
+      overflow-wrap: anywhere;
+    }
     .modal-channel {
       background: none;
       border: 0;
       padding: 0;
       height: auto;
-      color: var(--red);
       font-size: 14px;
       font-weight: 600;
-      margin-top: 4px;
+      color: var(--grey);
+      border-radius: 6px;
     }
-    .modal-channel:hover { background: none; text-decoration: underline; }
+    .modal-channel:hover { color: var(--red); background: none; }
 
-    .modal-bar {
+    #modalClose {
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      flex-shrink: 0;
+      font-size: 18px;
+    }
+
+    .modal-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000000;
+    }
+    .modal-frame iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .modal-fallback {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      padding: 24px;
+      text-align: center;
+      color: #ffffff;
+      background: radial-gradient(circle at center, #2a283d, #12111a);
+    }
+    .modal-fallback p { color: #dedce8; max-width: 440px; margin: 0; font-size: 14px; }
+    .modal-fallback a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f13d39;
+      color: #ffffff;
+      font-weight: 700;
+      padding: 10px 20px;
+      border-radius: 999px;
+    }
+    .modal-fallback a:hover { background: #d62d2a; color: #ffffff; }
+
+    .modal-foot {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
       flex-wrap: wrap;
-      margin-top: 16px;
-      padding-top: 14px;
+      gap: 10px;
+      padding: 12px 18px;
       border-top: 1px solid var(--edge);
     }
-    .modal-nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .modal-close { width: 40px; height: 40px; padding: 0; flex-shrink: 0; font-size: 18px; }
-    .modal-ext {
+    .modal-nav, .modal-extras {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .modal-foot button, .modal-yt {
+      height: 38px;
+      padding: 0 14px;
+      font-size: 14px;
+      border-radius: 999px;
+    }
+    #modalPosition {
+      font-size: 13px;
+      color: var(--grey);
+      padding: 0 4px;
+    }
+    .modal-yt {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 40px;
-      padding: 0 15px;
-      border-radius: 20px;
-      background: #f13d39;
-      color: #ffffff;
-      font-size: 14px;
       font-weight: 700;
+      border: 1px solid var(--edge);
+      background: var(--paper);
+      color: var(--fg);
     }
-    .modal-ext:hover { background: #d62d2a; color: #ffffff; }
+    .modal-yt:hover { background: var(--hover); color: var(--red); }
 
-    #status:empty { display: none; }
-    #status { margin-bottom: 16px; font-size: 14px; }
-    #library { scroll-margin-top: 12px; }
-
+    /* Footer */
     footer {
       border-top: 1px solid var(--edge);
-      padding: 22px 0;
-      margin-top: 38px;
+      padding: 20px 0 28px;
+      margin-top: 32px;
       color: var(--grey);
       font-size: 14px;
       flex-wrap: wrap;
     }
-    .shortcuts-hint { font-size: 12px; opacity: .8; }
+    .shortcuts-hint { font-size: 12px; opacity: .85; }
 
+    /* Responsive Breakpoints */
     @media (max-width: 850px) {
       .tools { grid-template-columns: 1fr 1fr; }
       .tools label { display: flex; flex-direction: column; }
-      .tools select { padding: 0 9px; }
+      .tools select { padding: 0 10px; }
+      .shortcuts-hint { display: none; }
     }
 
     @media (max-width: 730px) {
-      header { flex-direction: column-reverse; text-align: center; padding: 16px 12px 26px; }
-      header svg { width: 175px; }
-      nav { height: 70px; }
-      header p { font-size: 16px; }
-      section { margin-top: 12px; }
+      header {
+        flex-direction: column-reverse;
+        text-align: center;
+        padding: 18px 16px;
+        gap: 10px;
+      }
+      .header-actions { justify-content: center; }
+      header svg { width: 112px; }
     }
 
-    @media (max-width: 520px) {
-      .tools { grid-template-columns: 1fr 1fr; }
+    @media (max-width: 560px) {
       .tools label:nth-child(-n+2) { grid-column: 1 / -1; }
       .pages { gap: 4px; }
       .pages button { padding: 0 6px; min-width: 34px; }
       nav { gap: 7px; }
-      nav b { font-size: 23px; }
+      nav b { font-size: 22px; }
       nav button { padding: 0 12px; }
-      main.list-view .cover { width: 104px; }
-      .modal-box { padding: 14px; }
+      main.list-view .cover { width: 108px; }
+      main.list-view .card { flex-wrap: wrap; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -613,6 +726,11 @@
       <small>▶ YOUTUBE COLLECTION</small>
       <h1>My liked videos<span>.</span></h1>
       <p>Videos I’d watch all over again.</p>
+      <div class="header-actions">
+        <button id="playAll" class="play-all-btn" type="button" disabled>▶ Play all</button>
+        <button id="surprise" class="banner-btn" type="button">🎲 Surprise me</button>
+        <button id="refresh" class="banner-btn" type="button">↻ Refresh</button>
+      </div>
     </div>
     <svg aria-hidden="true" viewBox="0 0 320 205">
       <defs>
@@ -638,20 +756,14 @@
 
   <section id="library">
     <h2>All videos <em id="count">…</em></h2>
-    <div class="section-actions">
-      <button id="surprise" type="button" title="Pick a random video (Shift+R)">🎲 Surprise me</button>
-      <button id="refresh" type="button">Refresh</button>
-    </div>
   </section>
 
   <div class="tools">
     <label>Search
-      <input id="query" type="search" placeholder="Video title or channel">
+      <input id="query" type="search" placeholder="Video title or channel (press /)">
     </label>
     <label>Channel
-      <select id="channel">
-        <option value="">All channels</option>
-      </select>
+      <select id="channel"><option value="">All channels</option></select>
     </label>
     <label>Sort by
       <select id="sort">
@@ -672,65 +784,63 @@
     </label>
   </div>
 
-  <!-- Top Channels Quick-Filter Chips -->
   <div id="chips" class="chips" aria-label="Top channels"></div>
 
   <div class="meta">
     <span id="range" aria-live="polite"></span>
     <div class="meta-actions">
-      <button id="pinnedToggle" type="button" class="pill-btn" aria-pressed="false">★ Pinned (0)</button>
-      <button id="viewToggle" type="button" class="pill-btn" aria-pressed="false" title="Toggle Grid / Compact List view">☰ List</button>
-      <button id="playAll" type="button" class="pill-btn play-all-btn" disabled title="Open up to 50 filtered videos as a YouTube queue">▶ Play all</button>
+      <button id="pinnedToggle" class="pill-btn" type="button" aria-pressed="false">★ Pinned (0)</button>
+      <button id="viewToggle" class="pill-btn" type="button" aria-pressed="false">☰ List</button>
       <details id="exportMenu" class="export-menu">
-        <summary>Export ▾</summary>
+        <summary>↓ Export</summary>
         <div class="export-list">
-          <button type="button" data-export="json">Download JSON</button>
-          <button type="button" data-export="csv">Download CSV</button>
-          <button type="button" data-export="md">Download Markdown</button>
+          <button type="button" data-export="json">Export JSON</button>
+          <button type="button" data-export="csv">Export CSV</button>
+          <button type="button" data-export="md">Export Markdown</button>
         </div>
       </details>
       <button id="reset" type="button">Reset filters</button>
     </div>
   </div>
 
+  <div id="relatedBanner" class="related-banner" hidden>
+    <span id="relatedLabel"></span>
+    <button id="clearRelated" type="button">✕ Exit related</button>
+  </div>
+
   <p id="status" role="status">Loading YouTube likes…</p>
   <main></main>
   <div class="pages" role="navigation" aria-label="Video pages"></div>
 
-  <!-- In-Page Video Player Modal -->
-  <div id="playerModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
-    <div class="modal-box">
-      <div class="modal-player">
-        <iframe
-          id="modalFrame"
-          title="YouTube video player"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-          allowfullscreen
-        ></iframe>
-      </div>
-      <div class="modal-head">
-        <div>
-          <h3 id="modalTitle" class="modal-title"></h3>
-          <button id="modalChannel" class="modal-channel" type="button" title="Filter by this channel"></button>
-        </div>
-        <button id="modalClose" class="modal-close" type="button" aria-label="Close player">✕</button>
-      </div>
-      <div class="modal-bar">
-        <div class="modal-nav">
-          <button id="modalPrev" type="button">← Prev</button>
-          <button id="modalNext" type="button">Next →</button>
-          <button id="modalPin" type="button" aria-pressed="false">☆ Pin</button>
-        </div>
-        <a id="modalYoutube" class="modal-ext" href="#" target="_blank" rel="noreferrer">Open on YouTube ↗</a>
-      </div>
-    </div>
-  </div>
-
   <footer>
     <span>Replay · YouTube favourites</span>
-    <span class="shortcuts-hint">Shortcuts: / search · ←/→ page · Shift+R random · Esc close</span>
+    <span class="shortcuts-hint">Shortcuts: / search · ←/→ page · Shift+R random · Esc clear</span>
     <a href="#">Back to top</a>
   </footer>
+
+  <!-- In-page video player modal -->
+  <dialog id="playerModal" class="modal" aria-labelledby="modalTitle">
+    <div class="modal-head">
+      <div class="modal-titles">
+        <h3 id="modalTitle"></h3>
+        <button id="modalChannel" class="modal-channel" type="button" title="Filter by this channel"></button>
+      </div>
+      <button id="modalClose" type="button" aria-label="Close video player">✕</button>
+    </div>
+    <div id="modalFrame" class="modal-frame"></div>
+    <div class="modal-foot">
+      <div class="modal-nav">
+        <button id="modalPrev" type="button">← Prev</button>
+        <span id="modalPosition"></span>
+        <button id="modalNext" type="button">Next →</button>
+      </div>
+      <div class="modal-extras">
+        <button id="modalRelated" type="button">✦ Related</button>
+        <button id="modalPin" type="button" aria-pressed="false">☆ Pin</button>
+        <a id="modalYoutube" class="modal-yt" href="#" target="_blank" rel="noreferrer">YouTube ↗</a>
+      </div>
+    </div>
+  </dialog>
 
   <script>
     const FEED_URL = 'https://script.google.com/macros/s/AKfycbwA6Bg-LTOuQpCDZt2sOmr5z5hO8JyEooruHMlzL3lJwytaD2iChDdkv62bj311VaZ9wA/exec?format=json';
@@ -776,25 +886,75 @@
     let pinnedOnly = false;
     let listView = false;
     let pinnedIds = new Set();
+    let relatedToId = '';
     let modalIndex = -1;
     let pendingChannelFromUrl = '';
     let stopPreview = () => {};
     let checkedAt = 0;
     let signature = '';
     let pending = false;
+    let searchTimer = null;
 
-    // Load saved pins and view preference
+    // Restore saved preferences (pins, list view)
     try {
       const savedPins = JSON.parse(localStorage.getItem(PINS_KEY));
       if (Array.isArray(savedPins)) pinnedIds = new Set(savedPins.filter(x => typeof x === 'string'));
     } catch {}
-
-    try {
-      listView = localStorage.getItem(VIEW_KEY) === 'list';
-    } catch {}
+    try { listView = localStorage.getItem(VIEW_KEY) === 'list'; } catch {}
 
     function savePins() {
       try { localStorage.setItem(PINS_KEY, JSON.stringify([...pinnedIds])); } catch {}
+    }
+
+    // Related videos keyword matching
+    const STOP_WORDS = new Set([
+      'the', 'and', 'for', 'with', 'from', 'that', 'this', 'your', 'you', 'are',
+      'how', 'why', 'what', 'when', 'where', 'who', 'into', 'out', 'about', 'all',
+      'new', 'best', 'top', 'official', 'video', 'full', 'part', 'episode', 'live',
+      'ft', 'feat', 'vs', 'not', 'but', 'can', 'will', 'just', 'more', 'most', 'one'
+    ]);
+
+    function tokenizeTitle(text) {
+      return [...new Set(
+        text.toLowerCase()
+          .replace(/[^a-z0-9\s]+/g, ' ')
+          .split(/\s+/)
+          .filter(w => w.length >= 3 && !STOP_WORDS.has(w))
+      )];
+    }
+
+    // Score and return videos related to a target video (same channel + shared title keywords)
+    function getRelatedVideos(target) {
+      const targetWords = new Set(tokenizeTitle(target.title));
+      const scored = [];
+
+      for (const v of videos) {
+        if (v.id === target.id) continue;
+        let score = 0;
+        if (target.channel && v.channel === target.channel) score += 5;
+
+        if (targetWords.size) {
+          const words = tokenizeTitle(v.title);
+          for (const w of words) {
+            if (targetWords.has(w)) score += 3;
+          }
+        }
+
+        if (score > 0) scored.push({ video: v, score });
+      }
+
+      scored.sort((a, b) => b.score - a.score);
+      return scored.map(item => item.video);
+    }
+
+    function showRelated(videoId) {
+      relatedToId = videoId;
+      get('query').value = '';
+      get('channel').value = '';
+      get('sort').value = 'feed';
+      pinnedOnly = false;
+      resetPage();
+      get('library').scrollIntoView({ behavior: 'smooth' });
     }
 
     // Theme management
@@ -840,6 +1000,7 @@
         if (Number.isInteger(p) && p > 0) page = p;
       }
       if (params.get('pinned') === '1') pinnedOnly = true;
+      if (params.has('related')) relatedToId = params.get('related');
       if (params.get('view') === 'list') { listView = true; applyViewMode(); }
       else if (params.get('view') === 'grid') { listView = false; applyViewMode(); }
     }
@@ -859,6 +1020,7 @@
         if (size !== '24') params.set('size', size);
         if (page > 1) params.set('page', String(page));
         if (pinnedOnly) params.set('pinned', '1');
+        if (relatedToId) params.set('related', relatedToId);
         if (listView) params.set('view', 'list');
 
         const qs = params.toString();
@@ -937,16 +1099,20 @@
       savePins();
 
       if (pinnedOnly) {
-        const wasOpenId = modalIndex >= 0 && filteredRows[modalIndex] ? filteredRows[modalIndex].id : null;
+        const modal = get('playerModal');
+        const wasOpen = modal.open;
+        const currentId = wasOpen && filteredRows[modalIndex] ? filteredRows[modalIndex].id : null;
         render();
-        if (wasOpenId && !get('playerModal').hidden) {
-          const nextIdx = filteredRows.findIndex(v => v.id === wasOpenId);
-          if (nextIdx >= 0) {
-            modalIndex = nextIdx;
-            get('modalPrev').disabled = modalIndex <= 0;
-            get('modalNext').disabled = modalIndex >= filteredRows.length - 1;
-          } else {
+        if (wasOpen) {
+          const newIdx = filteredRows.findIndex(v => v.id === currentId);
+          if (newIdx === -1) {
             closeModal();
+          } else {
+            modalIndex = newIdx;
+            get('modalPosition').textContent = `${newIdx + 1} / ${filteredRows.length}`;
+            get('modalPrev').disabled = newIdx <= 0;
+            get('modalNext').disabled = newIdx >= filteredRows.length - 1;
+            updatePinUI();
           }
         }
       } else {
@@ -967,64 +1133,70 @@
         btn.title = isPinned ? 'Unpin video' : 'Pin video';
       }
 
-      if (modalIndex >= 0 && filteredRows[modalIndex]) {
+      if (get('playerModal').open && filteredRows[modalIndex]) {
         const isPinned = pinnedIds.has(filteredRows[modalIndex].id);
-        const mp = get('modalPin');
-        mp.textContent = isPinned ? '★ Pinned' : '☆ Pin';
-        mp.setAttribute('aria-pressed', String(isPinned));
+        const mPin = get('modalPin');
+        mPin.textContent = isPinned ? '★ Pinned' : '☆ Pin';
+        mPin.setAttribute('aria-pressed', String(isPinned));
       }
     }
 
-    // In-Page Video Player Modal logic
-    function openModal(indexInFiltered) {
-      if (!filteredRows.length) return;
-      modalIndex = Math.max(0, Math.min(filteredRows.length - 1, indexInFiltered));
-      const v = filteredRows[modalIndex];
+    // In-page video player modal with Prev / Next navigation
+    function openModal(index) {
+      if (index < 0 || index >= filteredRows.length) return;
       stopPreview();
+      modalIndex = index;
 
-      get('modalFrame').src = `https://www.youtube-nocookie.com/embed/${v.id}?autoplay=1&rel=0`;
+      const v = filteredRows[index];
       get('modalTitle').textContent = v.title;
-      const chBtn = get('modalChannel');
-      chBtn.textContent = v.channel || 'Unknown channel';
-      chBtn.disabled = !v.channel;
+      get('modalChannel').textContent = v.channel || 'Unknown channel';
+      get('modalPosition').textContent = `${index + 1} / ${filteredRows.length}`;
+      get('modalPrev').disabled = index <= 0;
+      get('modalNext').disabled = index >= filteredRows.length - 1;
       get('modalYoutube').href = `https://www.youtube.com/watch?v=${v.id}`;
-      get('modalPrev').disabled = modalIndex <= 0;
-      get('modalNext').disabled = modalIndex >= filteredRows.length - 1;
 
+      const hasValidOrigin = /^https?:$/.test(location.protocol) && location.origin && location.origin !== 'null';
+      if (!hasValidOrigin) {
+        // Sandboxed previews (null origin) and local file:// URLs omit the HTTP Referer,
+        // which triggers YouTube Error 153. Show a direct launcher until hosted on HTTPS/localhost.
+        const fallback = document.createElement('div');
+        fallback.className = 'modal-fallback';
+        fallback.innerHTML =
+          '<strong>Preview / local file cannot send a Referer header</strong>' +
+          '<p>YouTube requires a live HTTP/HTTPS domain (like GitHub Pages) to play embeds without Error 153.</p>' +
+          `<a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" rel="noreferrer">▶ Watch on YouTube ↗</a>`;
+        get('modalFrame').replaceChildren(fallback);
+      } else {
+        const iframe = document.createElement('iframe');
+        // Set referrerpolicy before assigning src so the initial embed request includes the Referer header
+        iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        iframe.title = v.title;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        const params = new URLSearchParams({
+          autoplay: '1',
+          rel: '0',
+          playsinline: '1',
+          origin: location.origin
+        });
+        iframe.src = `https://www.youtube.com/embed/${v.id}?${params}`;
+        get('modalFrame').replaceChildren(iframe);
+      }
+
+      const modal = get('playerModal');
+      if (!modal.open) modal.showModal();
       updatePinUI();
-      get('playerModal').hidden = false;
-      document.body.style.overflow = 'hidden';
-      get('modalClose').focus();
     }
 
     function closeModal() {
-      const modal = get('playerModal');
-      if (modal.hidden) return;
-      modal.hidden = true;
-      get('modalFrame').src = 'about:blank';
-      document.body.style.overflow = '';
+      get('modalFrame').replaceChildren();
       modalIndex = -1;
+      const modal = get('playerModal');
+      if (modal.open) modal.close();
     }
 
-    get('modalClose').onclick = closeModal;
-    get('playerModal').onclick = (e) => {
-      if (e.target === get('playerModal')) closeModal();
-    };
-    get('modalPrev').onclick = () => { if (modalIndex > 0) openModal(modalIndex - 1); };
-    get('modalNext').onclick = () => { if (modalIndex < filteredRows.length - 1) openModal(modalIndex + 1); };
-    get('modalPin').onclick = () => {
-      if (modalIndex >= 0 && filteredRows[modalIndex]) togglePin(filteredRows[modalIndex].id);
-    };
-    get('modalChannel').onclick = () => {
-      if (modalIndex < 0 || !filteredRows[modalIndex]?.channel) return;
-      const ch = filteredRows[modalIndex].channel;
-      closeModal();
-      get('channel').value = ch;
-      resetPage();
-      get('library').scrollIntoView({ behavior: 'smooth' });
-    };
-
-    // Build a single video card with WebP thumbnail, hover preview, modal trigger, and pin button
+    // Build a single video card with WebP thumbnail, hover preview, modal player, related & pin buttons
     function createCard(video, indexInPage, indexInFiltered) {
       const { id, title, channel } = video;
       const article = document.createElement('article');
@@ -1034,6 +1206,7 @@
       const info = document.createElement('div');
       const name = document.createElement('strong');
       const p = document.createElement('p');
+      const relatedBtn = document.createElement('button');
       const pinBtn = document.createElement('button');
 
       article.className = 'card';
@@ -1042,7 +1215,7 @@
       a.target = '_blank';
       a.rel = 'noreferrer';
 
-      // Open in-page modal on normal left-click; allow Ctrl/Cmd/Shift-click to open YouTube tab
+      // Open in-page player modal unless a modifier key is held
       a.onclick = (e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
         e.preventDefault();
@@ -1074,6 +1247,16 @@
       info.append(name, p);
       cover.append(img);
       a.append(cover, info);
+
+      relatedBtn.type = 'button';
+      relatedBtn.className = 'related-btn';
+      relatedBtn.textContent = '✦ Related';
+      relatedBtn.title = `Show videos related to "${title}"`;
+      relatedBtn.setAttribute('aria-label', `Show videos related to ${title}`);
+      relatedBtn.onclick = (e) => {
+        e.stopPropagation();
+        showRelated(id);
+      };
 
       const isPinned = pinnedIds.has(id);
       pinBtn.type = 'button';
@@ -1130,7 +1313,7 @@
       };
 
       a.onpointerleave = () => stopPreview();
-      article.append(a, pinBtn);
+      article.append(a, relatedBtn, pinBtn);
       return article;
     }
 
@@ -1143,7 +1326,21 @@
       const sort = get('sort').value;
       const size = Number(get('size').value);
 
-      const rows = videos.filter(v =>
+      const relatedTarget = relatedToId ? videos.find(v => v.id === relatedToId) : null;
+      const relatedBanner = get('relatedBanner');
+      if (relatedTarget) {
+        const label = get('relatedLabel');
+        label.replaceChildren('Related to ');
+        const strong = document.createElement('strong');
+        strong.textContent = relatedTarget.title;
+        label.append(strong);
+        relatedBanner.hidden = false;
+      } else {
+        relatedBanner.hidden = true;
+      }
+
+      const source = relatedTarget ? getRelatedVideos(relatedTarget) : videos;
+      const rows = source.filter(v =>
         (!pinnedOnly || pinnedIds.has(v.id)) &&
         (!ch || v.channel === ch) &&
         (words.length === 0 || words.every(w => v.search.includes(w)))
@@ -1180,7 +1377,9 @@
 
       if (!total) {
         main.textContent = videos.length
-          ? (pinnedOnly ? 'No pinned videos match your current filters.' : 'No matches. Try another search or reset filters.')
+          ? (relatedTarget
+              ? 'No related videos found in your collection.'
+              : (pinnedOnly ? 'No pinned videos match your current filters.' : 'No matches. Try another search or reset filters.'))
           : 'No public likes yet.';
       } else {
         const frag = document.createDocumentFragment();
@@ -1205,10 +1404,9 @@
           page = target;
           render();
           get('library').scrollIntoView();
-          const current = pager.querySelector('[aria-current]');
-          if (current) current.focus({ preventScroll: true });
+          pager.querySelector('[aria-current]')?.focus({ preventScroll: true });
         };
-        pagerFrag.appendChild(b);
+        pagerFrag.append(b);
       }
 
       addPageButton('Prev', page - 1);
@@ -1275,19 +1473,32 @@
       setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    // Toolbar & control listeners
-    let searchTimer = null;
+    // Search & filter listeners (debounced search for snappy typing)
     get('query').oninput = () => {
       clearTimeout(searchTimer);
       searchTimer = setTimeout(resetPage, 150);
     };
-
     for (const key of ['channel', 'size', 'sort']) {
       get(key).onchange = resetPage;
     }
 
     get('pinnedToggle').onclick = () => {
       pinnedOnly = !pinnedOnly;
+      resetPage();
+    };
+
+    get('clearRelated').onclick = () => {
+      relatedToId = '';
+      resetPage();
+    };
+
+    get('reset').onclick = () => {
+      clearTimeout(searchTimer);
+      get('query').value = '';
+      get('channel').value = '';
+      get('sort').value = 'feed';
+      pinnedOnly = false;
+      relatedToId = '';
       resetPage();
     };
 
@@ -1305,6 +1516,40 @@
     };
 
     get('surprise').onclick = pickRandomVideo;
+    get('refresh').onclick = () => load(true);
+
+    // Modal controls
+    const playerModal = get('playerModal');
+    get('modalClose').onclick = closeModal;
+    get('modalPrev').onclick = () => openModal(modalIndex - 1);
+    get('modalNext').onclick = () => openModal(modalIndex + 1);
+    get('modalPin').onclick = () => {
+      const v = filteredRows[modalIndex];
+      if (v) togglePin(v.id);
+    };
+    get('modalRelated').onclick = () => {
+      const v = filteredRows[modalIndex];
+      if (v) {
+        closeModal();
+        showRelated(v.id);
+      }
+    };
+    get('modalChannel').onclick = () => {
+      const v = filteredRows[modalIndex];
+      if (v && v.channel) {
+        closeModal();
+        get('channel').value = v.channel;
+        relatedToId = '';
+        resetPage();
+      }
+    };
+    playerModal.onclick = (e) => {
+      if (e.target === playerModal) closeModal();
+    };
+    playerModal.addEventListener('cancel', (e) => {
+      e.preventDefault();
+      closeModal();
+    });
 
     for (const btn of document.querySelectorAll('[data-export]')) {
       btn.onclick = () => exportFiltered(btn.dataset.export);
@@ -1316,33 +1561,21 @@
       if (menu.open && !menu.contains(e.target)) menu.open = false;
     });
 
-    get('reset').onclick = () => {
-      clearTimeout(searchTimer);
-      get('query').value = '';
-      get('channel').value = '';
-      get('sort').value = 'feed';
-      pinnedOnly = false;
-      resetPage();
-    };
-
-    get('refresh').onclick = () => load(true);
-
-    // Keyboard shortcuts: / search, Esc close/clear, ←/→ navigate, Shift+R random
+    // Keyboard shortcuts: / search, Esc close/clear, ←/→ navigate modal or pages, Shift+R random
     document.addEventListener('keydown', (e) => {
-      const modalOpen = !get('playerModal').hidden;
+      if (playerModal.open) {
+        if (e.key === 'Escape') { e.preventDefault(); closeModal(); }
+        else if (e.key === 'ArrowLeft' && modalIndex > 0) { e.preventDefault(); openModal(modalIndex - 1); }
+        else if (e.key === 'ArrowRight' && modalIndex < filteredRows.length - 1) { e.preventDefault(); openModal(modalIndex + 1); }
+        return;
+      }
+
       const tag = document.activeElement?.tagName;
       const typing = tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA';
 
       if (e.key === 'Escape') {
-        if (modalOpen) { closeModal(); return; }
         if (get('exportMenu').open) { get('exportMenu').open = false; return; }
         if (get('query').value) { get('query').value = ''; resetPage(); }
-        return;
-      }
-
-      if (modalOpen) {
-        if (e.key === 'ArrowLeft' && modalIndex > 0) openModal(modalIndex - 1);
-        else if (e.key === 'ArrowRight' && modalIndex < filteredRows.length - 1) openModal(modalIndex + 1);
         return;
       }
 
