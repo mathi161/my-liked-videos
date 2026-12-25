@@ -1,78 +1,748 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="preconnect" href="https://script.google.com" crossorigin><link rel="preconnect" href="https://script.googleusercontent.com" crossorigin><link rel="preconnect" href="https://i.ytimg.com"><title>Replay · My liked videos</title>
-<script>try{const mode=localStorage.getItem('replayTheme');document.documentElement.classList.toggle('dark',mode?mode==='dark':matchMedia('(prefers-color-scheme: dark)').matches)}catch{}</script><style>
-*{box-sizing:border-box}body{margin:auto;width:min(1120px,92%);background:#faf9f6;color:#211f2a;font:16px Arial,sans-serif}nav,section,header,b,button,footer{display:flex;align-items:center;justify-content:space-between;gap:10px}nav{height:90px}b{font-size:27px;letter-spacing:-1.5px}i{font-style:normal;color:white;background:#f13d39;border-radius:10px;padding:7px 13px;font-size:16px}button,input{font:inherit;background:white;border:1px solid #dddce0;border-radius:25px;padding:12px 18px;max-width:100%}button{cursor:pointer;font-size:14px;font-weight:bold}button:hover{background:#eeeafb}header{background:radial-gradient(ellipse at 85% 95%,#643145,transparent 48%),#201f30;color:white;border-radius:26px;padding:42px 6%;overflow:hidden;min-height:274px}small{font-weight:bold;letter-spacing:2px;color:#ffb3af;font-size:12px}h1{font-size:clamp(38px,5.4vw,76px);letter-spacing:-.065em;margin:18px 0 10px}h1 span{color:#ff5752}p{color:#666473;line-height:1.5;margin:6px 0}header p{color:#dedce8;font-size:18px}svg{width:31%;animation:float 6s ease-in-out infinite}@keyframes float{50%{transform:translateY(-8px) rotate(4deg)}}section{margin:25px 0 12px;flex-wrap:wrap}h2{letter-spacing:-.8px;margin-right:auto}em{font:600 15px Arial;background:#edeaf1;border-radius:25px;padding:5px 10px;vertical-align:middle}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(295px,100%),1fr));gap:26px;margin:16px 0}a{color:inherit;line-height:1.45;text-decoration:none;overflow-wrap:anywhere}a:hover{color:#bf2334}img{display:block;aspect-ratio:16/9;object-fit:cover;width:100%;border-radius:16px;margin-bottom:12px;background:#ebe8e5}footer{border-top:1px solid #ddd;padding:22px 0;margin-top:38px;color:#696773;font-size:14px}#more{margin:28px auto}button[hidden]{display:none}@media(max-width:730px){header{flex-direction:column-reverse;text-align:center;padding:12px 5px 26px}svg{width:175px}nav{height:70px}header p{font-size:16px}section{margin-top:10px}input{width:100%;order:3}}@media(prefers-reduced-motion:reduce){svg{animation:none}}
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Replay · My liked videos</title>
 
-:root{--bg:#faf9f6;--paper:white;--fg:#211f2a;--grey:#645f70;--edge:#dedce2;--hover:#f1edf5;--red:#bd293a;--active:#30283e;color-scheme:light}
-:root.dark{--bg:#101017;--paper:#1d1d29;--fg:#f7f5ff;--grey:#bebacb;--edge:#383746;--hover:#302c41;--red:#ff958e;--active:#b32e49;color-scheme:dark}
-body{background:var(--bg);color:var(--fg)}footer,p{color:var(--grey);border-color:var(--edge)}header p{color:#dedce8}button,input,select{font:inherit;font-size:15px;color:var(--fg);background:var(--paper);border:1px solid var(--edge);border-radius:23px;padding:0 16px;height:44px;min-width:0}button{font-weight:bold}input{font-size:16px}select{cursor:pointer;width:100%;padding-right:12px}button:hover,em{background:var(--hover)}button:disabled{opacity:.5;cursor:default}a:hover{color:var(--red)}:focus-visible{outline:3px solid #e06669;outline-offset:3px}nav b{margin-right:auto}#theme{font-size:22px;width:44px;justify-content:center;padding:0}section{margin:20px 0 4px}h2{margin:12px 0}.tools{display:grid;grid-template-columns:2fr 1.2fr 1fr .85fr;gap:12px}.tools label{display:grid;gap:7px;color:var(--grey);font-size:14px;min-width:0}.tools input{width:100%}.meta{display:flex;align-items:center;justify-content:space-between;min-height:52px;gap:8px;font-size:14px;color:var(--grey)}.meta button{background:none;border:0;color:var(--red);padding:0}.pages{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;margin:18px 0 30px}.pages button{justify-content:center;min-width:40px;height:40px;padding:0 10px}.pages [aria-current]{background:var(--active);border-color:var(--active);color:white}main{margin-top:0}main a{min-width:0;overflow-wrap:anywhere}.cover{display:block;overflow:hidden;position:relative;border-radius:16px;margin-bottom:12px;background:var(--hover);aspect-ratio:16/9}.cover img{margin:0;border-radius:0;transition:transform .35s}.preview img{transform:scale(1.08)}.preview .cover:after{content:'Preview';position:absolute;right:10px;bottom:10px;background:#171621db;color:white;padding:5px 10px;border-radius:14px;font-size:13px}main strong{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}main p{font-size:15px}#status:empty{display:none}#status{margin-bottom:16px}#library{scroll-margin-top:12px}@media(max-width:850px){.tools{grid-template-columns:1fr 1fr}.tools input{order:0}.tools label{display:flex;flex-direction:column}.tools select{padding:0 9px}}@media(max-width:520px){.tools{grid-template-columns:1fr 1fr}.tools label:nth-child(-n+2){grid-column:1/-1}.pages{gap:4px}.pages button{padding:0 6px;min-width:34px}nav{gap:7px}nav b{font-size:23px}nav button{padding:0 12px}}</style></head><body>
-<nav><b><i>▶</i>Replay</b><button id="theme" aria-label="Night mode">☾</button><button id="share">Share</button></nav>
-<header><div><small>▶ YOUTUBE COLLECTION</small><h1>My liked videos<span>.</span></h1><p>Videos I’d watch all over again.</p></div>
-<svg aria-hidden="true" viewBox="0 0 320 205"><defs><linearGradient id="red" x2="1" y2="1"><stop stop-color="#ff8065"/><stop offset="1" stop-color="#f42742"/></linearGradient></defs><g transform="translate(160 103)"><rect x="-90" y="-75" width="210" height="137" rx="20" fill="#ffbd70" transform="rotate(14)"/><rect x="-99" y="-69" width="210" height="137" rx="20" fill="#c1acff" transform="rotate(4)"/><g transform="rotate(-8)"><rect x="-110" y="-64" width="210" height="137" rx="20" fill="url(#red)"/><path fill="white" d="M-22 -28 L25 0 -22 27Z"/><path stroke="#ffffff66" stroke-width="4" d="M-91 54H80"/><path stroke="white" stroke-width="4" d="M-91 54H-22"/></g><circle cx="90" cy="60" r="34" fill="#fff3e9"/><path fill="#ef3642" d="M90 78L73 60C60 43 82 35 90 48C100 35 120 44 107 60Z"/></g></svg></header>
-<section id="library"><h2>All videos <em id="count">…</em></h2><button id="refresh">Refresh</button></section>
-<div class="tools"><label>Search<input id="query" type="search" placeholder="Video title or channel"></label><label>Channel<select id="channel"><option value="">All channels</option></select></label><label>Sort by<select id="sort"><option value="feed">YouTube order</option><option value="reverse">Reverse order</option><option value="az">Title A–Z</option><option value="za">Title Z–A</option><option value="channel">Channel A–Z</option></select></label><label>Per page<select id="size"><option>12</option><option selected>24</option><option>48</option><option>96</option></select></label></div>
-<div class="meta"><span id="range" aria-live="polite"></span><button id="reset">Reset filters</button></div><p id="status" role="status">Loading YouTube likes…</p><main></main><div class="pages" role="navigation" aria-label="Video pages"></div><footer>Replay · YouTube favourites<a href="#">Back to top</a></footer>
-<script>
-const get=id=>document.getElementById(id), main=document.querySelector('main');let videos=[],page=1,stop=()=>{};
-const root=document.documentElement,collator=new Intl.Collator(undefined,{numeric:true,sensitivity:'base'}),compare=(a,b)=>collator.compare(a,b);
-function theme(dark){root.classList.toggle('dark',dark);get('theme').textContent=dark?'☀':'☾';get('theme').setAttribute('aria-pressed',String(dark));get('theme').title=dark?'Use light mode':'Use night mode'}
-theme(root.classList.contains('dark'));get('theme').onclick=()=>{theme(!root.classList.contains('dark'));try{localStorage.setItem('replayTheme',root.classList.contains('dark')?'dark':'light')}catch{}};
-function channels(){const s=get('channel'),old=s.value;const names=[...new Set(videos.map(v=>v[2]).filter(Boolean))].sort(compare);s.replaceChildren(new Option('All channels',''),...names.map(name=>new Option(name,name)));s.value=old;if(s.selectedIndex<0)s.selectedIndex=0}
-function card([id,title,channel],index){
- const a=document.createElement('a'),cover=document.createElement('span'),img=new Image(),name=document.createElement('strong'),p=document.createElement('p'),base='https://i.ytimg.com/vi/'+id+'/',original=base+'hqdefault.jpg';
- a.href='https://www.youtube.com/watch?v='+id;a.target='_blank';a.rel='noreferrer';cover.className='cover';img.loading=index<3?'eager':'lazy';img.decoding='async';if(index===0)img.fetchPriority='high';img.alt='';img.src=original;name.textContent=title;p.textContent=channel;cover.append(img);a.append(cover,name,p);
- a.onpointerenter=e=>{if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;stop();let active=true,n=0,timer;const frames=[1,2,3].map(i=>{const f=new Image();f.src=base+'hq'+i+'.jpg';return f});function tick(){if(!active)return;const f=frames[n++%3];if(f.naturalWidth>=320){img.src=f.src;a.classList.add('preview')}timer=setTimeout(tick,850)}timer=setTimeout(tick,400);stop=()=>{active=false;clearTimeout(timer);img.src=original;a.classList.remove('preview');stop=()=>{}}};a.onpointerleave=()=>stop();return a
-}
-function render(){stop();const words=get('query').value.trim().toLowerCase().split(/\s+/),ch=get('channel').value,sort=get('sort').value,size=Number(get('size').value);
- const rows=videos.filter(([id,t,c])=>(!ch||c===ch)&&words.every(w=>(t+' '+c+' '+id).toLowerCase().includes(w)));
- if(sort==='reverse')rows.reverse();else if(sort==='az'||sort==='za')rows.sort((a,b)=>compare(a[1],b[1])*(sort==='az'?1:-1));else if(sort==='channel')rows.sort((a,b)=>compare(a[2],b[2])||compare(a[1],b[1]));
- const total=rows.length,last=Math.max(1,Math.ceil(total/size));page=Math.min(last,Math.max(1,page));const start=(page-1)*size;
- get('count').textContent=videos.length;get('range').textContent=total?(start+1)+'–'+Math.min(start+size,total)+' of '+total+' · Page '+page+' of '+last:'0 results';main.replaceChildren(...rows.slice(start,start+size).map(card));if(!total)main.textContent=videos.length?'No matches. Try another search or reset filters.':'No public likes yet.';
- const pager=document.querySelector('.pages');pager.replaceChildren();if(last===1)return;
- function button(label,target){const b=document.createElement('button');b.textContent=label;b.disabled=target<1||target>last;if(target===page)b.setAttribute('aria-current','page');b.onclick=()=>{page=target;render();get('library').scrollIntoView();pager.querySelector('[aria-current]').focus({preventScroll:true})};pager.append(b)}
- button('Prev',page-1);let prior=0;for(let n=1;n<=last;n++){if(n!==1&&n!==last&&Math.abs(page-n)>1)continue;if(prior&&n-prior>1)pager.append('…');button(String(n),n);prior=n}button('Next',page+1)
-}
-function resetPage(){page=1;render()}
-get('query').oninput=resetPage;for(const key of ['channel','size','sort'])get(key).onchange=resetPage;
-get('reset').onclick=()=>{get('query').value='';get('channel').value='';get('sort').value='feed';resetPage()};get('refresh').onclick=load;document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()});
-const cacheKey='replay:public-likes:v1',interval=15*60*1000;
-let checkedAt=0,signature='',pending=false;
-function validate(rows){
- if(!Array.isArray(rows))throw Error('Invalid feed');
- const ids=new Set(),result=[];
- for(const row of rows){
-  if(!Array.isArray(row)||row.length!==3||!row.every(x=>typeof x==='string')||!/^[-_a-zA-Z0-9]{11}$/.test(row[0]))throw Error('Invalid video');
-  if(!ids.has(row[0])){ids.add(row[0]);result.push(row)}
- }
- return result;
-}
-function showList(rows){
- const next=validate(rows),key=JSON.stringify(next);
- if(signature!==key){videos=next;channels();render();signature=key}
-}
-function restore(){
- try{
-  const saved=JSON.parse(localStorage.getItem(cacheKey));
-  if(!saved)return;
-  const age=Date.now()-saved.time;
-  if(!Number.isFinite(age)||age<0||age>=interval){localStorage.removeItem(cacheKey);return}
-  showList(saved.rows);checkedAt=saved.time;get('status').textContent='';
- }catch{try{localStorage.removeItem(cacheKey)}catch{}}
-}
-async function load(){
- if(pending)return;
- pending=true;get('refresh').disabled=true;
- const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),45000);
- try{
-  const r=await fetch('https://script.google.com/macros/s/AKfycbwA6Bg-LTOuQpCDZt2sOmr5z5hO8JyEooruHMlzL3lJwytaD2iChDdkv62bj311VaZ9wA/exec?format=json',{credentials:'omit',signal:controller.signal});
-  if(!r.ok)throw Error('Feed unavailable');
-  showList(await r.json());checkedAt=Date.now();get('status').textContent='';
-  try{localStorage.setItem(cacheKey,JSON.stringify({time:checkedAt,rows:videos}))}catch{}
- }catch{get('status').textContent=signature?'Showing saved videos. Refresh failed. Try again.':'Couldn’t load YouTube likes. Select Refresh to retry.'}
- finally{clearTimeout(timer);pending=false;get('refresh').disabled=false}
-}
-get('share').onclick=async()=>{try{await navigator.clipboard.writeText(location.href.split('#')[0]);get('share').textContent='Copied';setTimeout(()=>get('share').textContent='Share',2000)}catch{prompt('Copy link',location.href)}};
-restore();load();
-function refreshIfDue(){if(!document.hidden&&Date.now()-checkedAt>=interval)load()}
-setInterval(refreshIfDue,60000);document.addEventListener('visibilitychange',refreshIfDue);
-</script></body></html>
+  <!-- Resource hints: preconnect to YouTube thumbnail CDN and Apps Script backend -->
+  <link rel="preconnect" href="https://i.ytimg.com" crossorigin>
+  <link rel="preconnect" href="https://script.google.com" crossorigin>
+  <link rel="preconnect" href="https://script.googleusercontent.com" crossorigin>
+
+  <!-- Prevent theme flash before first paint -->
+  <script>
+    try {
+      const mode = localStorage.getItem('replayTheme');
+      document.documentElement.classList.toggle(
+        'dark',
+        mode ? mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches
+      );
+    } catch {}
+  </script>
+
+  <style>
+    /* Consolidated & deduplicated design tokens */
+    :root {
+      --bg: #faf9f6;
+      --paper: #ffffff;
+      --fg: #211f2a;
+      --grey: #645f70;
+      --edge: #dedce2;
+      --hover: #f1edf5;
+      --red: #bd293a;
+      --active: #30283e;
+      --skeleton: #ebe8e5;
+      color-scheme: light;
+    }
+
+    :root.dark {
+      --bg: #101017;
+      --paper: #1d1d29;
+      --fg: #f7f5ff;
+      --grey: #bebacb;
+      --edge: #383746;
+      --hover: #302c41;
+      --red: #ff958e;
+      --active: #b32e49;
+      --skeleton: #252436;
+      color-scheme: dark;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: auto;
+      width: min(1120px, 92%);
+      background: var(--bg);
+      color: var(--fg);
+      font: 16px system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+    }
+
+    nav, section, header, b, button, footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    nav { height: 90px; }
+    nav b { margin-right: auto; font-size: 27px; letter-spacing: -1.5px; }
+
+    i {
+      font-style: normal;
+      color: #ffffff;
+      background: #f13d39;
+      border-radius: 10px;
+      padding: 7px 13px;
+      font-size: 16px;
+    }
+
+    button, input, select {
+      font: inherit;
+      font-size: 15px;
+      color: var(--fg);
+      background: var(--paper);
+      border: 1px solid var(--edge);
+      border-radius: 23px;
+      padding: 0 16px;
+      height: 44px;
+      min-width: 0;
+      max-width: 100%;
+    }
+
+    button { cursor: pointer; font-weight: bold; }
+    input { font-size: 16px; }
+    select { cursor: pointer; width: 100%; padding-right: 12px; }
+    button:hover, em { background: var(--hover); }
+    button:disabled { opacity: .5; cursor: default; }
+    button[hidden] { display: none; }
+    :focus-visible { outline: 3px solid #e06669; outline-offset: 3px; }
+
+    #theme { font-size: 22px; width: 44px; justify-content: center; padding: 0; }
+
+    header {
+      background: radial-gradient(ellipse at 85% 95%, #643145, transparent 48%), #201f30;
+      color: #ffffff;
+      border-radius: 26px;
+      padding: 42px 6%;
+      overflow: hidden;
+      min-height: 274px;
+    }
+
+    small { font-weight: bold; letter-spacing: 2px; color: #ffb3af; font-size: 12px; }
+    h1 { font-size: clamp(38px, 5.4vw, 76px); letter-spacing: -.065em; margin: 18px 0 10px; }
+    h1 span { color: #ff5752; }
+    p { color: var(--grey); line-height: 1.5; margin: 6px 0; }
+    header p { color: #dedce8; font-size: 18px; }
+
+    svg {
+      width: 31%;
+      will-change: transform;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      50% { transform: translateY(-8px) rotate(4deg); }
+    }
+
+    section { margin: 20px 0 4px; flex-wrap: wrap; }
+    h2 { letter-spacing: -.8px; margin: 12px auto 12px 0; }
+    em {
+      font: 600 15px inherit;
+      border-radius: 25px;
+      padding: 5px 10px;
+      vertical-align: middle;
+    }
+
+    .tools {
+      display: grid;
+      grid-template-columns: 2fr 1.2fr 1fr .85fr;
+      gap: 12px;
+    }
+
+    .tools label {
+      display: grid;
+      gap: 7px;
+      color: var(--grey);
+      font-size: 14px;
+      min-width: 0;
+    }
+
+    .tools input { width: 100%; }
+
+    .meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 52px;
+      gap: 8px;
+      font-size: 14px;
+      color: var(--grey);
+    }
+
+    .meta button { background: none; border: 0; color: var(--red); padding: 0; height: auto; }
+
+    main {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(295px, 100%), 1fr));
+      gap: 26px;
+      margin: 0 0 16px;
+    }
+
+    a {
+      color: inherit;
+      line-height: 1.45;
+      text-decoration: none;
+      overflow-wrap: anywhere;
+    }
+
+    a:hover { color: var(--red); }
+
+    /* Skip off-screen layout & paint work for large page sizes (48/96) */
+    main a {
+      min-width: 0;
+      content-visibility: auto;
+      contain-intrinsic-size: auto 255px;
+    }
+
+    .cover {
+      display: block;
+      overflow: hidden;
+      position: relative;
+      border-radius: 16px;
+      margin-bottom: 12px;
+      background: var(--hover);
+      aspect-ratio: 16 / 9;
+    }
+
+    .cover img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform .35s;
+    }
+
+    .preview img { transform: scale(1.08); }
+    .preview .cover:after {
+      content: 'Preview';
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: #171621db;
+      color: #ffffff;
+      padding: 5px 10px;
+      border-radius: 14px;
+      font-size: 13px;
+    }
+
+    main strong {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    main p { font-size: 15px; }
+
+    /* Skeleton loader shown only on cold first-ever visit */
+    .skeleton-card { pointer-events: none; }
+    .skeleton-box {
+      border-radius: 16px;
+      aspect-ratio: 16 / 9;
+      background: var(--skeleton);
+      margin-bottom: 12px;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    .skeleton-line {
+      height: 14px;
+      border-radius: 7px;
+      background: var(--skeleton);
+      margin: 8px 0;
+      width: 85%;
+      animation: pulse 1.4s ease-in-out infinite;
+    }
+    .skeleton-line.short { width: 52%; }
+    @keyframes pulse { 50% { opacity: .45; } }
+
+    .pages {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 18px 0 30px;
+    }
+
+    .pages button { justify-content: center; min-width: 40px; height: 40px; padding: 0 10px; }
+    .pages [aria-current] { background: var(--active); border-color: var(--active); color: #ffffff; }
+
+    #status:empty { display: none; }
+    #status { margin-bottom: 16px; font-size: 14px; }
+    #library { scroll-margin-top: 12px; }
+
+    footer {
+      border-top: 1px solid var(--edge);
+      padding: 22px 0;
+      margin-top: 38px;
+      color: var(--grey);
+      font-size: 14px;
+    }
+
+    @media (max-width: 850px) {
+      .tools { grid-template-columns: 1fr 1fr; }
+      .tools label { display: flex; flex-direction: column; }
+      .tools select { padding: 0 9px; }
+    }
+
+    @media (max-width: 730px) {
+      header { flex-direction: column-reverse; text-align: center; padding: 12px 5px 26px; }
+      svg { width: 175px; }
+      nav { height: 70px; }
+      header p { font-size: 16px; }
+      section { margin-top: 10px; }
+    }
+
+    @media (max-width: 520px) {
+      .tools label:nth-child(-n+2) { grid-column: 1 / -1; }
+      .pages { gap: 4px; }
+      .pages button { padding: 0 6px; min-width: 34px; }
+      nav { gap: 7px; }
+      nav b { font-size: 23px; }
+      nav button { padding: 0 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      svg, .skeleton-box, .skeleton-line { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <b><i>▶</i>Replay</b>
+    <button id="theme" aria-label="Night mode">☾</button>
+    <button id="share">Share</button>
+  </nav>
+
+  <header>
+    <div>
+      <small>▶ YOUTUBE COLLECTION</small>
+      <h1>My liked videos<span>.</span></h1>
+      <p>Videos I’d watch all over again.</p>
+    </div>
+    <svg aria-hidden="true" viewBox="0 0 320 205">
+      <defs>
+        <linearGradient id="red" x2="1" y2="1">
+          <stop stop-color="#ff8065"/>
+          <stop offset="1" stop-color="#f42742"/>
+        </linearGradient>
+      </defs>
+      <g transform="translate(160 103)">
+        <rect x="-90" y="-75" width="210" height="137" rx="20" fill="#ffbd70" transform="rotate(14)"/>
+        <rect x="-99" y="-69" width="210" height="137" rx="20" fill="#c1acff" transform="rotate(4)"/>
+        <g transform="rotate(-8)">
+          <rect x="-110" y="-64" width="210" height="137" rx="20" fill="url(#red)"/>
+          <path fill="white" d="M-22 -28 L25 0 -22 27Z"/>
+          <path stroke="#ffffff66" stroke-width="4" d="M-91 54H80"/>
+          <path stroke="white" stroke-width="4" d="M-91 54H-22"/>
+        </g>
+        <circle cx="90" cy="60" r="34" fill="#fff3e9"/>
+        <path fill="#ef3642" d="M90 78L73 60C60 43 82 35 90 48C100 35 120 44 107 60Z"/>
+      </g>
+    </svg>
+  </header>
+
+  <section id="library">
+    <h2>All videos <em id="count">…</em></h2>
+    <button id="refresh">Refresh</button>
+  </section>
+
+  <div class="tools">
+    <label>Search<input id="query" type="search" placeholder="Video title or channel"></label>
+    <label>Channel<select id="channel"><option value="">All channels</option></select></label>
+    <label>Sort by
+      <select id="sort">
+        <option value="feed">YouTube order</option>
+        <option value="reverse">Reverse order</option>
+        <option value="az">Title A–Z</option>
+        <option value="za">Title Z–A</option>
+        <option value="channel">Channel A–Z</option>
+      </select>
+    </label>
+    <label>Per page
+      <select id="size">
+        <option>12</option>
+        <option selected>24</option>
+        <option>48</option>
+        <option>96</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="meta">
+    <span id="range" aria-live="polite"></span>
+    <button id="reset">Reset filters</button>
+  </div>
+
+  <p id="status" role="status">Loading YouTube likes…</p>
+  <main></main>
+  <div class="pages" role="navigation" aria-label="Video pages"></div>
+
+  <footer>Replay · YouTube favourites<a href="#">Back to top</a></footer>
+
+  <script>
+    const FEED_URL = 'https://script.google.com/macros/s/AKfycbwA6Bg-LTOuQpCDZt2sOmr5z5hO8JyEooruHMlzL3lJwytaD2iChDdkv62bj311VaZ9wA/exec?format=json';
+    const CACHE_KEY = 'replay:public-likes:v1';
+    const REFRESH_INTERVAL = 15 * 60 * 1000; // 15 minutes
+
+    const get = id => document.getElementById(id);
+    const main = document.querySelector('main');
+    const pager = document.querySelector('.pages');
+    const root = document.documentElement;
+    const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
+    const compare = (a, b) => collator.compare(a, b);
+    const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
+    // videos stores normalized objects: { id, title, channel, search }
+    let videos = [];
+    let rawRows = [];
+    let page = 1;
+    let stopPreview = () => {};
+    let checkedAt = 0;
+    let signature = '';
+    let pending = false;
+
+    // Theme management
+    function setTheme(dark) {
+      root.classList.toggle('dark', dark);
+      const btn = get('theme');
+      btn.textContent = dark ? '☀' : '☾';
+      btn.setAttribute('aria-pressed', String(dark));
+      btn.title = dark ? 'Use light mode' : 'Use night mode';
+    }
+
+    setTheme(root.classList.contains('dark'));
+    get('theme').onclick = () => {
+      const dark = !root.classList.contains('dark');
+      setTheme(dark);
+      try { localStorage.setItem('replayTheme', dark ? 'dark' : 'light'); } catch {}
+    };
+
+    // Show lightweight skeleton cards on first-ever visit before any cache exists
+    function showSkeletons(count = 6) {
+      const frag = document.createDocumentFragment();
+      for (let i = 0; i < count; i++) {
+        const div = document.createElement('div');
+        div.className = 'skeleton-card';
+        div.innerHTML = '<div class="skeleton-box"></div><div class="skeleton-line"></div><div class="skeleton-line short"></div>';
+        frag.appendChild(div);
+      }
+      main.replaceChildren(frag);
+    }
+
+    // Populate channel dropdown
+    function populateChannels() {
+      const select = get('channel');
+      const previous = select.value;
+      const names = [...new Set(videos.map(v => v.channel).filter(Boolean))].sort(compare);
+      select.replaceChildren(
+        new Option('All channels', ''),
+        ...names.map(name => new Option(name, name))
+      );
+      select.value = previous;
+      if (select.selectedIndex < 0) select.selectedIndex = 0;
+    }
+
+    // Build a single video card using lightweight WebP 16:9 thumbnails + intent-delayed hover previews
+    function createCard(video, index) {
+      const { id, title, channel } = video;
+      const a = document.createElement('a');
+      const cover = document.createElement('span');
+      const img = new Image();
+      const name = document.createElement('strong');
+      const p = document.createElement('p');
+
+      // Use 320x180 16:9 WebP (~6-10 KB vs ~35 KB hqdefault.jpg) with automatic JPG fallback
+      const webpSrc = `https://i.ytimg.com/vi_webp/${id}/mqdefault.webp`;
+      const jpgSrc = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`;
+      let originalSrc = webpSrc;
+
+      a.href = `https://www.youtube.com/watch?v=${id}`;
+      a.target = '_blank';
+      a.rel = 'noreferrer';
+
+      cover.className = 'cover';
+      img.width = 320;
+      img.height = 180;
+      img.loading = index < 3 ? 'eager' : 'lazy';
+      img.decoding = 'async';
+      if (index === 0) img.fetchPriority = 'high';
+      img.alt = '';
+      img.src = webpSrc;
+      img.onerror = () => {
+        if (img.src !== jpgSrc) {
+          originalSrc = jpgSrc;
+          img.src = jpgSrc;
+        }
+      };
+
+      name.textContent = title;
+      p.textContent = channel;
+      cover.append(img);
+      a.append(cover, name, p);
+
+      // Hover preview with 250ms intent delay so fast mouse sweeps don't spam network requests
+      a.onpointerenter = (e) => {
+        if (e.pointerType !== 'mouse' || reducedMotion.matches) return;
+        stopPreview();
+
+        let active = true;
+        let frameIndex = 0;
+        let previewTimer = null;
+        let frames = null;
+
+        const intentTimer = setTimeout(() => {
+          if (!active) return;
+          const base = `https://i.ytimg.com/vi/${id}/`;
+          frames = [1, 2, 3].map(i => {
+            const f = new Image();
+            f.src = `${base}mq${i}.jpg`;
+            return f;
+          });
+
+          const tick = () => {
+            if (!active) return;
+            const f = frames[frameIndex++ % 3];
+            if (f.naturalWidth >= 120) {
+              img.src = f.src;
+              a.classList.add('preview');
+            }
+            previewTimer = setTimeout(tick, 850);
+          };
+          previewTimer = setTimeout(tick, 200);
+        }, 250);
+
+        stopPreview = () => {
+          active = false;
+          clearTimeout(intentTimer);
+          clearTimeout(previewTimer);
+          img.src = originalSrc;
+          a.classList.remove('preview');
+          stopPreview = () => {};
+        };
+      };
+
+      a.onpointerleave = () => stopPreview();
+      return a;
+    }
+
+    // Filter, sort, paginate, and render cards
+    function render() {
+      stopPreview();
+      const rawQuery = get('query').value.trim().toLowerCase();
+      const words = rawQuery ? rawQuery.split(/\s+/) : [];
+      const ch = get('channel').value;
+      const sort = get('sort').value;
+      const size = Number(get('size').value);
+
+      // Uses precomputed lowercase `v.search` string for fast filtering
+      const rows = videos.filter(v =>
+        (!ch || v.channel === ch) &&
+        (words.length === 0 || words.every(w => v.search.includes(w)))
+      );
+
+      if (sort === 'reverse') {
+        rows.reverse();
+      } else if (sort === 'az' || sort === 'za') {
+        const dir = sort === 'az' ? 1 : -1;
+        rows.sort((a, b) => compare(a.title, b.title) * dir);
+      } else if (sort === 'channel') {
+        rows.sort((a, b) => compare(a.channel, b.channel) || compare(a.title, b.title));
+      }
+
+      const total = rows.length;
+      const last = Math.max(1, Math.ceil(total / size));
+      page = Math.min(last, Math.max(1, page));
+      const start = (page - 1) * size;
+
+      get('count').textContent = videos.length;
+      get('range').textContent = total
+        ? `${start + 1}–${Math.min(start + size, total)} of ${total} · Page ${page} of ${last}`
+        : '0 results';
+
+      if (!total) {
+        main.textContent = videos.length
+          ? 'No matches. Try another search or reset filters.'
+          : 'No public likes yet.';
+      } else {
+        const frag = document.createDocumentFragment();
+        const slice = rows.slice(start, start + size);
+        for (let i = 0; i < slice.length; i++) {
+          frag.appendChild(createCard(slice[i], i));
+        }
+        main.replaceChildren(frag);
+      }
+
+      pager.replaceChildren();
+      if (last === 1) return;
+
+      const pagerFrag = document.createDocumentFragment();
+      function addPageButton(label, target) {
+        const b = document.createElement('button');
+        b.textContent = label;
+        b.disabled = target < 1 || target > last;
+        if (target === page) b.setAttribute('aria-current', 'page');
+        b.onclick = () => {
+          page = target;
+          render();
+          get('library').scrollIntoView();
+          const current = pager.querySelector('[aria-current]');
+          if (current) current.focus({ preventScroll: true });
+        };
+        pagerFrag.appendChild(b);
+      }
+
+      addPageButton('Prev', page - 1);
+      let prior = 0;
+      for (let n = 1; n <= last; n++) {
+        if (n !== 1 && n !== last && Math.abs(page - n) > 1) continue;
+        if (prior && n - prior > 1) pagerFrag.append('…');
+        addPageButton(String(n), n);
+        prior = n;
+      }
+      addPageButton('Next', page + 1);
+      pager.appendChild(pagerFrag);
+    }
+
+    function resetPage() {
+      page = 1;
+      render();
+    }
+
+    // Debounce search input (150ms) so fast typing doesn't thrash DOM or cancel image loads
+    let searchTimer = null;
+    get('query').oninput = () => {
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(resetPage, 150);
+    };
+
+    for (const key of ['channel', 'size', 'sort']) {
+      get(key).onchange = resetPage;
+    }
+
+    get('reset').onclick = () => {
+      clearTimeout(searchTimer);
+      get('query').value = '';
+      get('channel').value = '';
+      get('sort').value = 'feed';
+      resetPage();
+    };
+
+    get('refresh').onclick = () => load(true);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) stopPreview();
+      else refreshIfDue();
+    });
+
+    // Validate feed and precompute lowercase search index once
+    function validate(rows) {
+      if (!Array.isArray(rows)) throw new Error('Invalid feed');
+      const seen = new Set();
+      const validRaw = [];
+      const indexed = [];
+
+      for (const row of rows) {
+        if (
+          !Array.isArray(row) ||
+          row.length !== 3 ||
+          !row.every(x => typeof x === 'string') ||
+          !/^[-_a-zA-Z0-9]{11}$/.test(row[0])
+        ) {
+          throw new Error('Invalid video');
+        }
+        if (!seen.has(row[0])) {
+          seen.add(row[0]);
+          validRaw.push(row);
+          indexed.push({
+            id: row[0],
+            title: row[1],
+            channel: row[2],
+            search: `${row[1]} ${row[2]} ${row[0]}`.toLowerCase()
+          });
+        }
+      }
+      return { validRaw, indexed };
+    }
+
+    function showList(rows) {
+      const { validRaw, indexed } = validate(rows);
+      const key = JSON.stringify(validRaw);
+      if (signature !== key) {
+        rawRows = validRaw;
+        videos = indexed;
+        populateChannels();
+        render();
+        signature = key;
+      }
+    }
+
+    // Stale-While-Revalidate cache restore:
+    // Always render cached videos immediately (0ms), even if older than 15 minutes!
+    function restore() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(CACHE_KEY));
+        if (!saved || !Array.isArray(saved.rows)) return { hasCache: false, isFresh: false };
+
+        showList(saved.rows);
+        const age = Date.now() - saved.time;
+        const isFresh = Number.isFinite(age) && age >= 0 && age < REFRESH_INTERVAL;
+        checkedAt = isFresh ? saved.time : 0;
+        get('status').textContent = isFresh ? '' : 'Updating in background…';
+        return { hasCache: true, isFresh };
+      } catch {
+        try { localStorage.removeItem(CACHE_KEY); } catch {}
+        return { hasCache: false, isFresh: false };
+      }
+    }
+
+    async function load(manual = false) {
+      if (pending) return;
+      pending = true;
+      get('refresh').disabled = true;
+      if (manual && signature) get('status').textContent = 'Refreshing…';
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 45000);
+
+      try {
+        const res = await fetch(FEED_URL, { credentials: 'omit', signal: controller.signal });
+        if (!res.ok) throw new Error('Feed unavailable');
+        showList(await res.json());
+        checkedAt = Date.now();
+        get('status').textContent = '';
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({ time: checkedAt, rows: rawRows }));
+        } catch {}
+      } catch {
+        get('status').textContent = signature
+          ? 'Showing saved videos. Refresh failed—try again later.'
+          : 'Couldn’t load YouTube likes. Select Refresh to retry.';
+      } finally {
+        clearTimeout(timer);
+        pending = false;
+        get('refresh').disabled = false;
+      }
+    }
+
+    // Share link without blocking prompt() dialogs
+    get('share').onclick = async () => {
+      const shareBtn = get('share');
+      const url = location.href.split('#')[0];
+      try {
+        await navigator.clipboard.writeText(url);
+        shareBtn.textContent = 'Copied';
+        setTimeout(() => { shareBtn.textContent = 'Share'; }, 2000);
+      } catch {
+        get('status').textContent = `Copy this link to share: ${url}`;
+      }
+    };
+
+    function refreshIfDue() {
+      if (!document.hidden && Date.now() - checkedAt >= REFRESH_INTERVAL) {
+        load();
+      }
+    }
+
+    // Boot sequence:
+    // 1. Restore cache immediately (stale or fresh)
+    // 2. Show skeletons only if there's no cache at all
+    // 3. Only hit Google Apps Script if cache is missing or stale (> 15 min)
+    const { hasCache, isFresh } = restore();
+    if (!hasCache) showSkeletons(6);
+    if (!isFresh) load();
+
+    setInterval(refreshIfDue, 60000);
+  </script>
+</body>
+</html>
